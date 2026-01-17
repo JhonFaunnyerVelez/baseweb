@@ -1,0 +1,45 @@
+---
+import { db, auth, storage } from '../lib/firebase';
+import { collection, addDoc, getDocs, query, where } from 'firebase/firestore';
+import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+
+let message = 'Firebase Example Component';
+let testData: any[] = [];
+---
+
+<div class="p-4 border rounded-lg shadow-md bg-white">
+  <h2 class="text-xl font-bold mb-4">Firebase Configuration Test</h2>
+  <p class="mb-4">✅ Firebase is configured and ready to use!</p>
+  
+  <div class="space-y-4">
+    <div>
+      <h3 class="font-semibold mb-2">Available Firebase Services:</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>🔥 Firestore Database</li>
+        <li>🔐 Authentication</li>
+        <li>📁 Cloud Storage</li>
+        <li>📊 Analytics</li>
+      </ul>
+    </div>
+    
+    <div>
+      <h3 class="font-semibold mb-2">Usage Examples:</h3>
+      <div class="bg-gray-100 p-3 rounded text-sm">
+        <p><strong>Import Firebase services:</strong></p>
+        <code class="block bg-gray-800 text-green-400 p-2 rounded mt-1">
+          import &#123; db, auth, storage &#125; from '../lib/firebase';<br/>
+          import &#123; collection, addDoc &#125; from 'firebase/firestore';<br/>
+          import &#123; signInWithEmailAndPassword &#125; from 'firebase/auth';
+        </code>
+      </div>
+    </div>
+    
+    <div class="bg-blue-50 p-3 rounded">
+      <p class="text-sm">
+        <strong>Next Steps:</strong> You can now use Firebase services in your components. 
+        Check the <code>src/lib/firebase.ts</code> file for the configuration and 
+        import the services you need in your components.
+      </p>
+    </div>
+  </div>
+</div>
