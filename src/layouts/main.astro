@@ -1,18 +1,80 @@
 ---
 import '../styles/global.css';
-import FirebaseConfig from '../components/FirebaseConfig.astro';
-const { content } = Astro.props;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PalmBorder from '../components/PalmBorder.astro';
+import CTAWhatsApp from '../components/CTAWhatsApp.astro';
+import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  keywords?: string[];
+}
+
+const { title, description, image, keywords } = Astro.props;
+const settings = await getSiteSettings() || getDefaultSettings();
+
+const seo = {
+  title: `${title} | ${settings.siteName}`,
+  description: description || settings.siteDescription,
+  image: image || settings.seo.ogImage,
+  keywords: keywords || settings.seo.keywords,
+  url: `${settings.siteUrl}${Astro.url.pathname}`,
+};
 ---
 
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{content.title}</title>
+		
+		<title>{seo.title}</title>
+		<meta name="description" content={seo.description} />
+		<meta name="keywords" content={seo.keywords.join(', ')} />
+		
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={seo.url} />
+		<meta property="og:title" content={seo.title} />
+		<meta property="og:description" content={seo.description} />
+		<meta property="og:image" content={seo.image} />
+		<meta property="og:site_name" content={settings.siteName} />
+		
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={seo.title} />
+		<meta name="twitter:description" content={seo.description} />
+		<meta name="twitter:image" content={seo.image} />
+		
+		<link rel="canonical" href={seo.url} />
+		
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "LodgingBusiness",
+			"name": settings.siteName,
+			"description": settings.siteDescription,
+			"url": settings.siteUrl,
+			"telephone": settings.phone,
+			"email": settings.email,
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Capurganá",
+				"addressRegion": "Chocó",
+				"addressCountry": "CO"
+			},
+			"priceRange": "$$",
+			"image": seo.image
+		})} />
 	</head>
-	<body>
-		<FirebaseConfig />
-		<slot />
+	<body class="bg-stone-50 text-gray-900">
+		<PalmBorder position="both" />
+		<Header />
+		<main class="min-h-screen">
+			<slot />
+		</main>
+		<Footer />
+		<CTAWhatsApp fixed={true} />
 	</body>
 </html>

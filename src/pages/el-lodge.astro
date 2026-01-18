@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/main.astro';
+import Gallery from '../components/Gallery.astro';
+import { getPageContent } from '../lib/repositories/pages';
+import { getGallery } from '../lib/repositories/gallery';
+
+const pageContent = await getPageContent('el-lodge');
+const galleryImages = await getGallery('lodge');
+---
+
+<BaseLayout 
+  title="El Lodge"
+  description="Conoce la historia y filosofía de Yalakú Lodge, inspirado en la cultura Kuna Yala"
+>
+  <section class="relative h-[50vh] bg-gradient-to-br from-green-800 to-green-600 flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/30"></div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">El Lodge</h1>
+      <p class="text-xl md:text-2xl">Nuestra Historia y Filosofía</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="prose prose-lg max-w-none">
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">Nuestra Historia</h2>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Yalakú Lodge nace del sueño de crear un espacio donde la naturaleza, el confort y la cultura 
+            se fusionan para ofrecer una experiencia única en Capurganá. Ubicados en uno de los destinos 
+            más hermosos del Caribe colombiano, nos inspiramos en la rica tradición de la cultura Kuna Yala 
+            para crear un refugio que honra la tierra y sus habitantes.
+          </p>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Nuestro lodge está diseñado con materiales sostenibles y técnicas de construcción que respetan 
+            el entorno natural. Cada detalle ha sido cuidadosamente pensado para minimizar nuestro impacto 
+            ambiental mientras maximizamos tu comodidad y conexión con la naturaleza.
+          </p>
+
+          <h2 class="text-3xl font-bold text-gray-900 mb-6 mt-12">Filosofía Kuna Yala</h2>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            La cultura Kuna Yala nos enseña el profundo respeto por la naturaleza y la importancia de vivir 
+            en armonía con nuestro entorno. Esta filosofía permea cada aspecto de Yalakú Lodge, desde nuestras 
+            prácticas de sostenibilidad hasta la manera en que diseñamos las experiencias para nuestros huéspedes.
+          </p>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Creemos que el verdadero lujo está en la simplicidad, en la conexión auténtica con la naturaleza 
+            y en la preservación de las tradiciones locales. Por eso, trabajamos de cerca con la comunidad 
+            para asegurar que tu visita no solo sea memorable, sino también beneficiosa para todos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <div class="text-center p-6 bg-stone-50 rounded-xl">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Sostenibilidad</h3>
+            <p class="text-gray-600 text-sm">Comprometidos con prácticas eco-responsables</p>
+          </div>
+
+          <div class="text-center p-6 bg-stone-50 rounded-xl">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Comunidad</h3>
+            <p class="text-gray-600 text-sm">Apoyo a las tradiciones locales</p>
+          </div>
+
+          <div class="text-center p-6 bg-stone-50 rounded-xl">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Autenticidad</h3>
+            <p class="text-gray-600 text-sm">Experiencias genuinas y memorables</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {galleryImages.length > 0 && (
+    <section class="py-16 bg-stone-100">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Nuestro Entorno</h2>
+        <Gallery images={galleryImages.map(img => img.url)} columns={3} />
+      </div>
+    </section>
+  )}
+
+  <section class="py-16 bg-gradient-to-br from-primary/10 to-green-50">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Vive la Experiencia Yalakú</h2>
+      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+        Descubre cómo podemos hacer de tu estadía una experiencia inolvidable
+      </p>
+      <a 
+        href="/contacto"
+        class="inline-block px-8 py-4 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all transform hover:scale-105 shadow-lg"
+      >
+        Contáctanos
+      </a>
+    </div>
+  </section>
+</BaseLayout>

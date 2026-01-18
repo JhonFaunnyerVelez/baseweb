@@ -1,0 +1,190 @@
+---
+import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
+import { generateWhatsAppLink } from '../lib/utils/whatsapp';
+
+const settings = await getSiteSettings() || getDefaultSettings();
+const videoUrl = settings.heroBanner.videoUrl;
+const whatsappLink = generateWhatsAppLink(settings.whatsappNumber);
+---
+
+<section class="hero-banner relative w-full h-screen overflow-hidden">
+  {videoUrl ? (
+    <video
+      id="hero-video"
+      class="hero-video absolute inset-0 w-full h-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster={settings.heroBanner.posterUrl}
+    >
+      <source src={videoUrl} type="video/mp4" />
+      {settings.heroBanner.fallbackImageUrl && (
+        <img 
+          src={settings.heroBanner.fallbackImageUrl} 
+          alt={settings.heroBanner.title}
+          class="w-full h-full object-cover"
+        />
+      )}
+    </video>
+  ) : settings.heroBanner.fallbackImageUrl ? (
+    <img 
+      src={settings.heroBanner.fallbackImageUrl} 
+      alt={settings.heroBanner.title}
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+  ) : (
+    <div class="absolute inset-0 bg-gradient-to-br from-green-800 via-green-700 to-teal-600"></div>
+  )}
+
+  <div class="hero-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20"></div>
+
+  <div class="hero-content relative z-10 h-full flex items-center justify-center text-center px-4">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 opacity-0 drop-shadow-2xl">
+        {settings.heroBanner.title}
+      </h1>
+      <p class="hero-subtitle text-2xl md:text-3xl lg:text-4xl text-white/95 mb-12 opacity-0 drop-shadow-lg font-light">
+        {settings.heroBanner.subtitle}
+      </p>
+      <div class="hero-cta flex flex-col sm:flex-row gap-6 justify-center opacity-0">
+        <a 
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-primary px-10 py-5 bg-gradient-to-r from-accent-green to-accent-cyan text-white text-lg font-bold rounded-full hover:from-accent-blue hover:to-accent-green transition-all transform hover:scale-110 shadow-2xl hover:shadow-3xl"
+        >
+          {settings.heroBanner.ctaPrimary}
+        </a>
+        <a 
+          href="/alojamiento"
+          class="cta-secondary px-10 py-5 bg-accent-beige/90 backdrop-blur-md text-accent-blue text-lg font-semibold rounded-full hover:bg-accent-beige transition-all border-2 border-accent-beige shadow-xl"
+        >
+          {settings.heroBanner.ctaSecondary}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator absolute bottom-8 left-1/2 transform -translate-x-1/2 opacity-0">
+    <div class="animate-bounce">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const video = document.getElementById('hero-video') as HTMLVideoElement;
+
+  if (prefersReducedMotion && video) {
+    video.pause();
+    video.style.display = 'none';
+  }
+
+  // Ensure video plays
+  if (video) {
+    video.play().catch(err => {
+      console.log('Video autoplay prevented:', err);
+    });
+  }
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px'
+  };
+
+  const animateOnScroll = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-in');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.hero-title, .hero-subtitle, .hero-cta, .scroll-indicator').forEach(el => {
+    animateOnScroll.observe(el);
+  });
+</script>
+
+<style>
+  .hero-banner {
+    position: relative;
+  }
+
+  .hero-video {
+    filter: brightness(0.75) contrast(1.1);
+    transform: scale(1.02);
+  }
+
+  @media (min-width: 768px) {
+    .hero-video {
+      transform: scale(1.05);
+    }
+  }
+
+  .hero-title,
+  .hero-subtitle,
+  .hero-cta,
+  .scroll-indicator {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .hero-title.animate-in {
+    opacity: 1;
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .hero-subtitle.animate-in {
+    opacity: 1;
+    animation: fadeInUp 0.8s ease-out 0.2s forwards;
+  }
+
+  .hero-cta.animate-in {
+    opacity: 1;
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+  }
+
+  .scroll-indicator.animate-in {
+    opacity: 1;
+    animation: fadeIn 1s ease-out 0.6s forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title,
+    .hero-subtitle,
+    .hero-cta,
+    .scroll-indicator {
+      opacity: 1;
+      animation: none;
+      transition: none;
+    }
+
+    .scroll-indicator .animate-bounce {
+      animation: none;
+    }
+  }
+</style>

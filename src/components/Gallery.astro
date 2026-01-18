@@ -1,0 +1,106 @@
+---
+interface Props {
+  images: string[];
+  columns?: number;
+  className?: string;
+}
+
+const { images, columns = 3, className = '' } = Astro.props;
+
+const gridClasses = {
+  2: 'grid-cols-1 md:grid-cols-2',
+  3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+  4: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+};
+---
+
+<div class={`gallery ${className}`}>
+  <div class={`grid ${gridClasses[columns as keyof typeof gridClasses] || gridClasses[3]} gap-4`}>
+    {images.map((image, index) => (
+      <div class="gallery-item relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all group cursor-pointer">
+        <img 
+          src={image} 
+          alt={`Galería imagen ${index + 1}`}
+          class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+          loading="lazy"
+        />
+        <div class="gallery-overlay absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-center justify-center">
+          <svg class="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+          </svg>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  
+  galleryItems.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      if (img) {
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4';
+        lightbox.innerHTML = `
+          <button class="close-lightbox absolute top-4 right-4 text-white hover:text-gray-300 transition-colors">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+          <img src="${img.src}" alt="${img.alt}" class="max-w-full max-h-full object-contain rounded-lg" />
+        `;
+        
+        document.body.appendChild(lightbox);
+        document.body.style.overflow = 'hidden';
+        
+        const closeLightbox = () => {
+          lightbox.remove();
+          document.body.style.overflow = '';
+        };
+        
+        lightbox.querySelector('.close-lightbox')?.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeLightbox();
+        }, { once: true });
+      }
+    });
+  });
+</script>
+
+<style>
+  .gallery-item {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+  .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+  .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+  .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+  .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+  .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-item {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

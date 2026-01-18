@@ -1,0 +1,183 @@
+---
+import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
+
+const settings = await getSiteSettings() || getDefaultSettings();
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { 
+    label: 'Inicio', 
+    href: '/',
+    icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'
+  },
+  { 
+    label: 'El Lodge', 
+    href: '/el-lodge',
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'
+  },
+  { 
+    label: 'Alojamiento', 
+    href: '/alojamiento',
+    icon: 'M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z'
+  },
+  { 
+    label: 'Experiencias', 
+    href: '/experiencias',
+    icon: 'M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+  },
+  { 
+    label: 'Servicios', 
+    href: '/servicios',
+    icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
+  },
+  { 
+    label: 'Naturaleza', 
+    href: '/naturaleza',
+    icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+  },
+  { 
+    label: 'Contacto', 
+    href: '/contacto',
+    icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
+  },
+];
+---
+
+<header class="header sticky top-0 z-50 bg-white shadow-md border-b border-stone-200">
+  <div class="container mx-auto px-4 lg:px-6 py-3">
+    <div class="flex items-center justify-between">
+      <a href="/" class="logo-link flex items-center gap-3 transition-all hover:scale-105 group">
+        <div class="bg-gradient-to-br from-accent-green to-accent-blue p-2 rounded-xl shadow-lg group-hover:shadow-xl transition-all">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold text-gray-900 leading-tight">Yalakú</span>
+          <span class="text-xs text-accent-green font-medium">Lodge</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        {navItems.map(item => (
+          <a 
+            href={item.href}
+            data-astro-prefetch
+            class={`nav-link flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              currentPath === item.href 
+                ? 'bg-primary text-white shadow-md' 
+                : 'text-gray-700 hover:bg-primary/10 hover:text-primary'
+            }`}
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon}/>
+            </svg>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="language-selector hidden md:flex items-center gap-1 bg-stone-100 rounded-lg p-1">
+          <button class="lang-btn px-3 py-1.5 text-sm font-semibold bg-primary text-white rounded-md shadow-sm transition-all">
+            ES
+          </button>
+          <button class="lang-btn px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-white hover:text-primary rounded-md transition-all">
+            EN
+          </button>
+        </div>
+
+        <button 
+          id="mobile-menu-btn"
+          class="lg:hidden p-2.5 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-white transition-all"
+          aria-label="Menú"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu hidden lg:hidden mt-4 pb-4 border-t border-stone-200 pt-4">
+      <nav class="flex flex-col gap-2">
+        {navItems.map(item => (
+          <a 
+            href={item.href}
+            data-astro-prefetch
+            class={`nav-link-mobile flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all ${
+              currentPath === item.href 
+                ? 'bg-primary text-white shadow-md' 
+                : 'text-gray-700 hover:bg-primary/10 hover:text-primary'
+            }`}
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon}/>
+            </svg>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>
+
+<style>
+  .header {
+    animation: slideDown 0.4s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .nav-link:hover::before {
+    left: 100%;
+  }
+
+  .logo-link {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header {
+      animation: none;
+    }
+    
+    .nav-link::before {
+      display: none;
+    }
+  }
+</style>

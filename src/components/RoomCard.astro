@@ -1,0 +1,104 @@
+---
+import type { Room } from '../types';
+
+interface Props {
+  room: Room;
+  className?: string;
+}
+
+const { room, className = '' } = Astro.props;
+---
+
+<article class={`room-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 ${className}`}>
+  <a href={`/alojamiento/${room.slug}`} class="block">
+    <div class="room-image-container relative h-64 overflow-hidden">
+      {room.images && room.images.length > 0 ? (
+        <img 
+          src={room.images[0]} 
+          alt={room.name}
+          class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+          loading="lazy"
+        />
+      ) : (
+        <div class="w-full h-full bg-gradient-to-br from-stone-200 to-stone-300 flex items-center justify-center">
+          <svg class="w-16 h-16 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </div>
+      )}
+      {room.featured && (
+        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
+          Destacado
+        </div>
+      )}
+    </div>
+
+    <div class="room-content p-6">
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">{room.name}</h3>
+      <p class="text-gray-600 mb-4 line-clamp-2">{room.shortDescription || room.description}</p>
+
+      <div class="room-details flex flex-wrap gap-4 mb-4 text-sm text-gray-700">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>{room.capacity} {room.capacity === 1 ? 'persona' : 'personas'}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span>{room.beds}</span>
+        </div>
+      </div>
+
+      {room.amenities && room.amenities.length > 0 && (
+        <div class="room-amenities flex flex-wrap gap-2 mb-4">
+          {room.amenities.slice(0, 3).map(amenity => (
+            <span class="px-3 py-1 bg-stone-100 text-stone-700 rounded-full text-xs">
+              {amenity}
+            </span>
+          ))}
+          {room.amenities.length > 3 && (
+            <span class="px-3 py-1 bg-stone-100 text-stone-700 rounded-full text-xs">
+              +{room.amenities.length - 3} más
+            </span>
+          )}
+        </div>
+      )}
+
+      <div class="room-cta">
+        <span class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
+          Ver detalles
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .room-card {
+    transition: all 0.3s ease;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .room-card {
+      transform: none;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .room-image-container img {
+      transition: none;
+    }
+  }
+</style>
