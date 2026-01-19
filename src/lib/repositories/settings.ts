@@ -1,5 +1,6 @@
 import { getCached, setCache } from '../cache';
 import type { SiteSettings } from '../../types';
+import { CONTACT_CONFIG } from '../../config/contact';
 
 export async function getSiteSettings(): Promise<SiteSettings | null> {
   const cacheKey = 'site-settings';
@@ -14,29 +15,32 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 
 export function getDefaultSettings(): SiteSettings {
   return {
-    siteName: 'Yalakú Lodge',
-    siteDescription: 'Lodge eco-natural premium en Capurganá, Colombia',
-    siteUrl: 'https://yalaku-lodge.com',
-    whatsappNumber: '573001234567',
-    phone: '+57 300 123 4567',
-    email: 'info@yalaku-lodge.com',
-    address: 'Capurganá, Chocó, Colombia',
+    siteName: CONTACT_CONFIG.lodge.name,
+    siteDescription: CONTACT_CONFIG.lodge.description,
+    siteUrl: CONTACT_CONFIG.lodge.website,
+    whatsappNumber: CONTACT_CONFIG.whatsapp.primary,
+    phone: CONTACT_CONFIG.contact.phone,
+    email: CONTACT_CONFIG.contact.email,
+    address: CONTACT_CONFIG.lodge.address,
     socialMedia: {
-      facebook: 'https://facebook.com/yalakulodge',
-      instagram: 'https://instagram.com/yalakulodge',
+      facebook: CONTACT_CONFIG.socialMedia.facebook,
+      instagram: CONTACT_CONFIG.socialMedia.instagram,
+      tiktok: CONTACT_CONFIG.socialMedia.tiktok,
+      twitter: CONTACT_CONFIG.socialMedia.twitter,
+      youtube: CONTACT_CONFIG.socialMedia.youtube,
     },
     heroBanner: {
-      videoUrl: 'https://firebasestorage.googleapis.com/v0/b/yalakuhotel-web.firebasestorage.app/o/banner%2Fvideo-banner.mp4?alt=media&token=b26e50f9-96d3-47f7-aa77-e4a656ea43be',
-      posterUrl: '',
-      fallbackImageUrl: '',
-      title: 'Bienvenidos a Yalakú Lodge',
-      subtitle: 'Experiencia eco-natural premium en el corazón de Capurganá',
-      ctaPrimary: 'Reservar por WhatsApp',
-      ctaSecondary: 'Ver Alojamiento',
+      videoUrl: CONTACT_CONFIG.heroBanner.videoUrl,
+      posterUrl: CONTACT_CONFIG.heroBanner.posterUrl,
+      fallbackImageUrl: CONTACT_CONFIG.heroBanner.fallbackImageUrl,
+      title: CONTACT_CONFIG.heroBanner.title,
+      subtitle: CONTACT_CONFIG.heroBanner.subtitle,
+      ctaPrimary: CONTACT_CONFIG.heroBanner.ctaPrimary,
+      ctaSecondary: CONTACT_CONFIG.heroBanner.ctaSecondary,
     },
     seo: {
-      keywords: ['lodge', 'capurganá', 'eco-turismo', 'colombia', 'caribe'],
-      ogImage: '/og-image.jpg',
+      keywords: CONTACT_CONFIG.seo.keywords,
+      ogImage: CONTACT_CONFIG.seo.ogImage,
     },
   };
 }

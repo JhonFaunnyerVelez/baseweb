@@ -11,6 +11,7 @@ export interface SiteSettings {
     instagram?: string;
     twitter?: string;
     youtube?: string;
+    tiktok?: string;
   };
   heroBanner: {
     videoUrl?: string;

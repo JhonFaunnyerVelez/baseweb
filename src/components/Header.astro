@@ -1,8 +1,19 @@
 ---
 import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
+import { getWhatsAppLink } from '../config/contact';
 
 const settings = await getSiteSettings() || getDefaultSettings();
 const currentPath = Astro.url.pathname;
+
+// Función para normalizar la ruta y asegurar que funcione en producción
+const normalizePath = (path: string) => {
+  if (path.endsWith('/') && path !== '/') {
+    return path.slice(0, -1);
+  }
+  return path;
+};
+
+const normalizedCurrentPath = normalizePath(currentPath);
 
 const navItems = [
   { 
@@ -11,7 +22,7 @@ const navItems = [
     icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'
   },
   { 
-    label: 'El Lodge', 
+    label: 'Lodge', 
     href: '/el-lodge',
     icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'
   },
@@ -36,6 +47,11 @@ const navItems = [
     icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
   },
   { 
+    label: 'Promociones', 
+    href: '/promociones',
+    icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+  },
+  { 
     label: 'Contacto', 
     href: '/contacto',
     icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
@@ -43,53 +59,60 @@ const navItems = [
 ];
 ---
 
-<header class="header sticky top-0 z-50 bg-white shadow-md border-b border-stone-200">
-  <div class="container mx-auto px-4 lg:px-6 py-3">
+<header class="header sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-gradient-to-r from-accent-green/20 to-accent-blue/20">
+  <div class="container mx-auto px-6 lg:px-8 py-5">
     <div class="flex items-center justify-between">
       <a href="/" class="logo-link flex items-center gap-3 transition-all hover:scale-105 group">
-        <div class="bg-gradient-to-br from-accent-green to-accent-blue p-2 rounded-xl shadow-lg group-hover:shadow-xl transition-all">
+        <div class="bg-gradient-to-br from-accent-green via-accent-cyan to-accent-blue p-3 rounded-2xl shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:rotate-3">
           <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
           </svg>
         </div>
         <div class="flex flex-col">
-          <span class="text-xl font-bold text-gray-900 leading-tight">Yalakú</span>
-          <span class="text-xs text-accent-green font-medium">Lodge</span>
+          <span class="text-2xl font-bold bg-gradient-to-r from-accent-green to-accent-blue bg-clip-text text-transparent leading-tight">Yalakú</span>
+          <span class="text-sm text-accent-green/80 font-semibold tracking-wide">Lodge</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1">
+      <div class="hidden lg:block flex-1 mx-8"></div>
+
+      <nav class="hidden lg:flex items-center gap-1 bg-gradient-to-r from-accent-green/5 to-accent-blue/5 p-3 rounded-2xl shadow-inner">
         {navItems.map(item => (
           <a 
             href={item.href}
             data-astro-prefetch
-            class={`nav-link flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
-              currentPath === item.href 
-                ? 'bg-primary text-white shadow-md' 
-                : 'text-gray-700 hover:bg-primary/10 hover:text-primary'
+            class={`nav-link flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
+              normalizedCurrentPath === item.href || normalizedCurrentPath === item.href + '/' 
+                ? 'bg-gradient-to-r from-accent-green to-accent-blue text-white shadow-lg transform scale-105' 
+                : 'text-gray-700 hover:bg-gradient-to-r hover:from-accent-green/10 hover:to-accent-blue/10 hover:text-accent-green hover:shadow-md hover:transform hover:scale-105'
             }`}
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon}/>
+            <svg class={`w-4 h-4 transition-colors flex-shrink-0 ${
+              normalizedCurrentPath === item.href || normalizedCurrentPath === item.href + '/' ? 'text-white' : 'text-gray-600'
+            }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d={item.icon}/>
             </svg>
             <span>{item.label}</span>
           </a>
         ))}
       </nav>
 
-      <div class="flex items-center gap-3">
-        <div class="language-selector hidden md:flex items-center gap-1 bg-stone-100 rounded-lg p-1">
-          <button class="lang-btn px-3 py-1.5 text-sm font-semibold bg-primary text-white rounded-md shadow-sm transition-all">
-            ES
-          </button>
-          <button class="lang-btn px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-white hover:text-primary rounded-md transition-all">
-            EN
-          </button>
-        </div>
+      <div class="flex items-center gap-4">
+        <a 
+          href={getWhatsAppLink('primary', 'Hola%20Yalakú%20Lodge,%20quiero%20reservar%20una%20habitación')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-green to-accent-blue text-white text-sm font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Reservar
+        </a>
 
         <button 
           id="mobile-menu-btn"
-          class="lg:hidden p-2.5 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-white transition-all"
+          class="lg:hidden p-3 bg-gradient-to-r from-accent-green/10 to-accent-blue/10 text-accent-green rounded-xl hover:from-accent-green hover:to-accent-blue hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl"
           aria-label="Menú"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,20 +122,22 @@ const navItems = [
       </div>
     </div>
 
-    <div id="mobile-menu" class="mobile-menu hidden lg:hidden mt-4 pb-4 border-t border-stone-200 pt-4">
-      <nav class="flex flex-col gap-2">
+    <div id="mobile-menu" class="mobile-menu hidden lg:hidden mt-4 pb-4 border-t border-gradient-to-r from-accent-green/20 to-accent-blue/20 pt-4">
+      <nav class="flex flex-col gap-2 bg-gradient-to-r from-accent-green/5 to-accent-blue/5 p-3 rounded-2xl">
         {navItems.map(item => (
           <a 
             href={item.href}
             data-astro-prefetch
-            class={`nav-link-mobile flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all ${
-              currentPath === item.href 
-                ? 'bg-primary text-white shadow-md' 
-                : 'text-gray-700 hover:bg-primary/10 hover:text-primary'
+            class={`nav-link-mobile flex items-center gap-3 px-4 py-3.5 text-sm font-semibold rounded-xl transition-all duration-300 ${
+              normalizedCurrentPath === item.href || normalizedCurrentPath === item.href + '/' 
+                ? 'bg-gradient-to-r from-accent-green to-accent-blue text-white shadow-lg transform scale-105' 
+                : 'text-gray-700 hover:bg-gradient-to-r hover:from-accent-green/10 hover:to-accent-blue/10 hover:text-accent-green hover:shadow-md hover:transform hover:scale-102'
             }`}
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon}/>
+            <svg class={`w-5 h-5 transition-colors flex-shrink-0 ${
+              normalizedCurrentPath === item.href || normalizedCurrentPath === item.href + '/' ? 'text-white' : 'text-gray-600'
+            }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d={item.icon}/>
             </svg>
             <span>{item.label}</span>
           </a>
@@ -133,7 +158,7 @@ const navItems = [
 
 <style>
   .header {
-    animation: slideDown 0.4s ease-out;
+    animation: slideDown 0.6s ease-out;
   }
 
   @keyframes slideDown {
@@ -159,16 +184,59 @@ const navItems = [
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left 0.5s ease;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
   }
 
   .nav-link:hover::before {
     left: 100%;
   }
 
+  .nav-link-mobile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .nav-link-mobile:hover::before {
+    left: 100%;
+  }
+
   .logo-link {
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  }
+
+  .logo-link:hover {
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+  }
+
+  .language-selector {
+    backdrop-filter: blur(10px);
+  }
+
+  .lang-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lang-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.4s ease;
+  }
+
+  .lang-btn:hover::before {
+    left: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -176,8 +244,23 @@ const navItems = [
       animation: none;
     }
     
-    .nav-link::before {
+    .nav-link::before,
+    .nav-link-mobile::before,
+    .lang-btn::before {
       display: none;
+    }
+
+    .nav-link,
+    .nav-link-mobile,
+    .lang-btn,
+    .logo-link {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      backdrop-filter: blur(12px);
     }
   }
 </style>

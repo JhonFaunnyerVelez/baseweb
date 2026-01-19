@@ -1,153 +1,471 @@
 ---
 import BaseLayout from '../layouts/main.astro';
-import RoomCard from '../components/RoomCard.astro';
-import { getRooms } from '../lib/repositories/rooms';
+import { getGallery } from '../lib/repositories/gallery';
+import { getWhatsAppLink } from '../config/contact';
 
-const rooms = await getRooms();
+const galleryImages = await getGallery('alojamiento');
+console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
 ---
 
 <BaseLayout 
   title="Alojamiento"
   description="Descubre nuestras habitaciones diseñadas para tu confort y descanso en Yalakú Lodge"
 >
-  <section class="relative h-[50vh] bg-gradient-to-br from-green-800 to-green-600 flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/30"></div>
+  <section class="relative h-[60vh] bg-gradient-to-br from-accent-green via-accent-cyan to-accent-blue flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/40"></div>
     <div class="relative z-10 text-center text-white px-4">
-      <h1 class="text-5xl md:text-6xl font-bold mb-4">Alojamiento</h1>
-      <p class="text-xl md:text-2xl">Espacios diseñados para tu comodidad</p>
+      <h1 class="text-6xl md:text-7xl font-bold mb-6 animate-fade-in">Alojamiento Sagrado</h1>
+      <p class="text-2xl md:text-3xl max-w-2xl mx-auto animate-fade-in-delay">
+        Espacios donde los sueños descansan bajo las estrellas del Caribe
+      </p>
+      <div class="mt-8 inline-flex items-center gap-3 px-8 py-4 bg-white/20 backdrop-blur-md rounded-full shadow-xl animate-fade-in-delay-2">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="text-white font-medium">6 Refugios de Paz</span>
+      </div>
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <!-- Introducción poética -->
+  <section class="py-20 bg-gradient-to-br from-accent-green/5 via-accent-cyan/5 to-accent-blue/5">
     <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center mb-12">
-        <h2 class="text-3xl font-bold text-gray-900 mb-6">Nuestras Habitaciones</h2>
-        <p class="text-lg text-gray-600 leading-relaxed">
-          Cada habitación en Yalakú Lodge ha sido diseñada pensando en tu confort y en crear una 
-          conexión armoniosa con la naturaleza que nos rodea. Disfruta de espacios amplios, 
-          decoración inspirada en la cultura local y todas las comodidades que necesitas.
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-accent-green via-accent-cyan to-accent-blue bg-clip-text text-transparent mb-6 animate-fade-in">
+          Nuestros Refugios
+        </h2>
+        <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed animate-fade-in-delay">
+          Cada habitación es un santuario diseñado con la sabiduría Kuna Yala, donde el confort moderno 
+          se encuentra con la esencia de la naturaleza. Espacios que no solo alojan, sino que sanan el alma.
+        </p>
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+          <div class="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl animate-fade-in-up">
+            <div class="text-3xl font-bold text-accent-green mb-2">2-3</div>
+            <div class="text-sm text-gray-600">Personas</div>
+          </div>
+          <div class="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl animate-fade-in-up-delay">
+            <div class="text-3xl font-bold text-accent-blue mb-2">A/C</div>
+            <div class="text-sm text-gray-600">Aire Acondicionado</div>
+          </div>
+          <div class="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl animate-fade-in-up-delay-2">
+            <div class="text-3xl font-bold text-accent-cyan mb-2">🌿</div>
+            <div class="text-sm text-gray-600">Balcones Privados</div>
+          </div>
+          <div class="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl animate-fade-in-up-delay-3">
+            <div class="text-3xl font-bold text-accent-green mb-2">📶</div>
+            <div class="text-sm text-gray-600">WiFi Premium</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería de Habitaciones Premium -->
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 animate-fade-in">
+          Espacios Únicos
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto animate-fade-in-delay">
+          Seis refugios diferentes, cada uno con su propia historia y carácter, 
+          todos diseñados para ofrecerte una experiencia inolvidable.
         </p>
       </div>
 
-      {rooms.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {rooms.map(room => (
-            <RoomCard room={room} />
+      <!-- Galería Masonry Premium -->
+      <div class="masonry-gallery max-w-7xl mx-auto">
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+          {galleryImages.map((image, index) => (
+            <div class="room-item group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-700 cursor-pointer transform hover:scale-[1.03] animate-fade-in-up">
+              <div class="relative">
+                <img 
+                  src={image.url} 
+                  alt={image.caption}
+                  class="w-full object-cover transition-all duration-700 group-hover:scale-110"
+                  loading="lazy"
+                  style="aspect-ratio: auto; max-height: 500px;"
+                />
+                
+                <!-- Overlay con información -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <div class="flex items-center gap-3 text-white mb-4">
+                      <svg class="w-6 h-6 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                      </svg>
+                      <span class="text-sm font-medium tracking-wide">Habitación {index + 1}</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">{image.caption?.split(' - ')[0] || 'Refugio Sagrado'}</h3>
+                    <p class="text-white/95 text-lg leading-relaxed mb-6">{image.caption?.split(' - ')[1] || 'Un espacio mágico'}</p>
+                    
+                    <!-- Características -->
+                    <div class="flex flex-wrap gap-3 mb-6">
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">2-3 Personas</span>
+                      </div>
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">King Size</span>
+                      </div>
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">A/C</span>
+                      </div>
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">Balcón Privado</span>
+                      </div>
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 20.054a6 6 0 0 1 7.778 7.778l-3.555 3.555a6 6 0 0 1-7.778-7.778l3.555-3.555a6 6 0 0 1 7.778 7.778z"/>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12V3m0 0l-3 3m3 0l3-3m-3 0V12"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">WiFi</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Botón expandir -->
+                    <div class="flex items-center gap-4">
+                      <button class="bg-white/20 backdrop-blur-md text-white px-6 py-3 rounded-full hover:bg-white/30 transition-all duration-300 group-hover:scale-110">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                        </svg>
+                        <span class="text-sm font-medium">Explorar</span>
+                      </button>
+                      <a 
+                        href={getWhatsAppLink('primary', `Hola%20Yalakú%20Lodge,%20quiero%20reservar%20la%20habitación%20${index + 1}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="bg-gradient-to-r from-accent-green to-accent-blue text-white px-6 py-3 rounded-full hover:shadow-xl transition-all duration-300 group-hover:scale-110 font-semibold"
+                      >
+                        Reservar
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Número de habitación -->
+                <div class="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div class="bg-accent-green/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold">
+                    #{index + 1}
+                  </div>
+                </div>
+
+                <!-- Badge destacado -->
+                <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div class="bg-accent-cyan/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold">
+                    Disponible
+                  </div>
+                </div>
+              </div>
+            </div>
           ))}
-        </div>
-      ) : (
-        <div class="text-center py-12">
-          <div class="w-24 h-24 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg class="w-12 h-12 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl font-semibold text-gray-900 mb-4">Próximamente</h3>
-          <p class="text-gray-600 mb-8">Estamos preparando nuestras habitaciones para ti</p>
-          <a 
-            href="/contacto"
-            class="inline-block px-8 py-4 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all"
-          >
-            Contáctanos para más información
-          </a>
-        </div>
-      )}
-    </div>
-  </section>
-
-  <section class="py-16 bg-stone-100">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Amenidades Incluidas</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="flex items-start gap-4 p-4 bg-white rounded-lg">
-            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-1">WiFi</h3>
-              <p class="text-sm text-gray-600">Internet de alta velocidad</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-4 bg-white rounded-lg">
-            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-1">Baño Privado</h3>
-              <p class="text-sm text-gray-600">Con agua caliente</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-4 bg-white rounded-lg">
-            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-1">Aire Acondicionado</h3>
-              <p class="text-sm text-gray-600">Climatización perfecta</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-4 bg-white rounded-lg">
-            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-1">Terraza</h3>
-              <p class="text-sm text-gray-600">Vista a la naturaleza</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-4 bg-white rounded-lg">
-            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-1">Caja Fuerte</h3>
-              <p class="text-sm text-gray-600">Seguridad para tus pertenencias</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-4 bg-white rounded-lg">
-            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-1">Limpieza Diaria</h3>
-              <p class="text-sm text-gray-600">Servicio de housekeeping</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-16 bg-gradient-to-br from-primary/10 to-green-50">
-    <div class="container mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold text-gray-900 mb-6">¿Listo para Reservar?</h2>
-      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-        Contáctanos para consultar disponibilidad y tarifas especiales
-      </p>
-      <a 
-        href="/contacto"
-        class="inline-block px-8 py-4 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all transform hover:scale-105 shadow-lg"
-      >
-        Consultar Disponibilidad
-      </a>
+  <!-- Características Premium -->
+  <section class="py-20 bg-gradient-to-br from-accent-green/5 to-accent-blue/5">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 animate-fade-in">
+          Comodidades Sagradas
+        </h2>
+        <p class="text-xl text-gray-700 max-w-3xl mx-auto animate-fade-in-delay">
+          Cada refugio está equipado con todo lo necesario para que tu estadía sea perfecta
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up">
+          <div class="w-16 h-16 bg-gradient-to-br from-accent-green to-accent-blue rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Camas King Size</h3>
+          <p class="text-gray-600">Ropa de cama premium</p>
+        </div>
+
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay">
+          <div class="w-16 h-16 bg-gradient-to-br from-accent-cyan to-accent-blue rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Aire Acondicionado</h3>
+          <p class="text-gray-600">Control individual</p>
+        </div>
+
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay-2">
+          <div class="w-16 h-16 bg-gradient-to-br from-accent-green to-accent-cyan rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Balcones Privados</h3>
+          <p class="text-gray-600">En todas las habitaciones</p>
+        </div>
+
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay-3">
+          <div class="w-16 h-16 bg-gradient-to-br from-accent-cyan to-accent-blue rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 20.054a6 6 0 0 1 7.778 7.778l-3.555 3.555a6 6 0 0 1-7.778-7.778l3.555-3.555a6 6 0 0 1 7.778 7.778z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12V3m0 0l-3 3m3 0l3-3m-3 0V12"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">WiFi Premium</h3>
+          <p class="text-gray-600">Alta velocidad</p>
+        </div>
+      </div>
     </div>
   </section>
-</BaseLayout>
+
+  <!-- Llamada a la acción -->
+  <section class="py-20 bg-gradient-to-br from-accent-green to-accent-blue">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">
+        Tu Refugio te Espera
+      </h2>
+      <p class="text-xl text-white/90 max-w-2xl mx-auto mb-8 animate-fade-in-delay">
+        Reserva ahora uno de nuestros espacios sagrados y vive la experiencia Yalakú en su máxima expresión
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center animate-fade-in-up-delay-2">
+        <a 
+          href={getWhatsAppLink('primary', 'Hola%20Yalakú%20Lodge,%20quiero%20reservar%20un%20espacio')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 px-8 py-4 bg-white text-accent-green text-lg font-bold rounded-full hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Reservar Ahora
+        </a>
+        <a 
+          href={getWhatsAppLink('secondary', 'Hola%20Yalakú%20Lodge,%20quiero%20consultar%20disponibilidad')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 px-8 py-4 bg-white/20 backdrop-blur-md text-white text-lg font-semibold rounded-full hover:bg-white/30 transition-all duration-300 border-2 border-white/50"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.27 1.27a1 1 0 001.78 0l1.27-1.27A1 1 0 0018.28 5H19a2 2 0 012 2v7a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h.01M12 7h.01M16 7h.01"/>
+          </svg>
+          Ver Disponibilidad
+        </a>
+      </div>
+    </div>
+  </BaseLayout>
+
+<script>
+  // Lightbox premium interactivo para habitaciones
+  document.addEventListener('DOMContentLoaded', () => {
+    const roomItems = document.querySelectorAll('.room-item');
+    
+    roomItems.forEach((item, index: number) => {
+      item.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('button') || (e.target as HTMLElement).closest('a')) return; // Evitar conflicto con botones y enlaces
+        
+        const img = item.querySelector('img');
+        if (img) {
+          createRoomLightbox(img.src, img.alt, index);
+        }
+      });
+    });
+
+    function createRoomLightbox(src: string, alt: string, index: number) {
+      const lightbox = document.createElement('div');
+      lightbox.className = 'room-lightbox fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-all duration-500';
+      
+      lightbox.innerHTML = `
+        <div class="relative max-w-7xl max-h-full">
+          <!-- Botones de navegación -->
+          <button class="lightbox-nav-prev absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md text-white p-4 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button class="lightbox-nav-next absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md text-white p-4 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+          
+          <!-- Botón cerrar -->
+          <button class="close-lightbox absolute -top-16 right-0 text-white/80 hover:text-white transition-all duration-300 p-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+          
+          <!-- Imagen -->
+          <img src="${src}" alt="${alt}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />
+          
+          <!-- Contador y botones de acción -->
+          <div class="absolute -bottom-16 left-0 right-0 text-center">
+            <div class="inline-flex items-center gap-6 px-8 py-4 bg-white/20 backdrop-blur-md rounded-full">
+              <span class="text-white/90 text-sm font-medium">Habitación ${index + 1} de ${roomItems.length}</span>
+              <a href={getWhatsAppLink('primary', 'Hola%20Yalakú%20Lodge,%20quiero%20reservar%20la%20habitación%20' + (index + 1))} target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-accent-green to-accent-blue text-white px-6 py-2 rounded-full hover:shadow-xl transition-all duration-300 font-semibold">
+                Reservar Ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(lightbox);
+      document.body.style.overflow = 'hidden';
+      
+      // Animación de entrada
+      requestAnimationFrame(() => {
+        lightbox.classList.remove('opacity-0');
+        lightbox.classList.add('opacity-100');
+      });
+      
+      const closeLightbox = () => {
+        lightbox.classList.add('opacity-0');
+        lightbox.classList.remove('opacity-100');
+        setTimeout(() => {
+          lightbox.remove();
+          document.body.style.overflow = '';
+        }, 500);
+      };
+      
+      // Event listeners
+      lightbox.querySelector('.close-lightbox')?.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateRoomLightbox(-1);
+        if (e.key === 'ArrowRight') navigateRoomLightbox(1);
+      }, { once: false });
+      
+      function navigateRoomLightbox(direction: number) {
+        const newIndex = (index + direction + roomItems.length) % roomItems.length;
+        const newImg = roomItems[newIndex].querySelector('img');
+        if (newImg) {
+          const imgElement = lightbox.querySelector('img');
+          if (imgElement) {
+            imgElement.style.opacity = '0';
+            setTimeout(() => {
+              imgElement.src = newImg.src;
+              imgElement.alt = newImg.alt;
+              imgElement.style.opacity = '1';
+            }, 300);
+          }
+        }
+      }
+      
+      lightbox.querySelector('.lightbox-nav-prev')?.addEventListener('click', () => navigateRoomLightbox(-1));
+      lightbox.querySelector('.lightbox-nav-next')?.addEventListener('click', () => navigateRoomLightbox(1));
+    }
+  });
+</script>
+
+<style>
+  /* Animaciones escalonadas para habitaciones */
+  .room-item {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .room-item:nth-child(1) { animation-delay: 0.1s; }
+  .room-item:nth-child(2) { animation-delay: 0.2s; }
+  .room-item:nth-child(3) { animation-delay: 0.3s; }
+  .room-item:nth-child(4) { animation-delay: 0.4s; }
+  .room-item:nth-child(5) { animation-delay: 0.5s; }
+  .room-item:nth-child(6) { animation-delay: 0.6s; }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-delay {
+    animation: fadeIn 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-delay-2 {
+    animation: fadeIn 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up-delay {
+    animation: fadeInUp 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up-delay-2 {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up-delay-3 {
+    animation: fadeInUp 0.8s ease-out 0.6s forwards;
+    opacity: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .animate-fade-in-up-delay-3 {
+      animation-delay: 0.8s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-fade-in-delay,
+    .animate-fade-in-delay-2,
+    .animate-fade-in-up,
+    .animate-fade-in-up-delay,
+    .animate-fade-in-up-delay-2,
+    .animate-fade-in-up-delay-3,
+    .room-item {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

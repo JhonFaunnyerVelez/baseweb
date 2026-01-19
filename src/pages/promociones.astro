@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../layouts/main.astro';
+---
+
+<BaseLayout 
+  title="Promociones"
+  description="Descubre nuestras mejores promociones y ofertas especiales en Yalakú Lodge"
+>
+  <section class="relative h-[50vh] bg-gradient-to-br from-accent-green to-accent-blue flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/30"></div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Promociones</h1>
+      <p class="text-xl md:text-2xl">Ofertas exclusivas para tu estancia perfecta</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">Ofertas Especiales</h2>
+        <p class="text-lg text-gray-600 leading-relaxed">
+          Aprovecha nuestras promociones exclusivas y vive una experiencia inolvidable 
+          en Yalakú Lodge con el mejor precio garantizado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Promoción 1: Luna de Miel -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="relative">
+            <div class="h-48 bg-gradient-to-br from-pink-400 to-red-400 flex items-center justify-center">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              -20%
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Luna de Miel Romántica</h3>
+            <p class="text-gray-600 mb-4">Paquete especial para parejas con cena romántica, spa y decoración.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-400 line-through text-lg">$2,500,000</span>
+              <span class="text-2xl font-bold text-accent-green">$2,000,000</span>
+            </div>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                3 noches en suite deluxe
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Cena romántica a la luz de velas
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Botella de vino espumoso
+              </li>
+            </ul>
+            <a href="/contacto" class="block w-full bg-gradient-to-r from-accent-green to-accent-blue text-white text-center py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+              Reservar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Promoción 2: Paquete Aventura -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="relative">
+            <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              -15%
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Paquete Aventura</h3>
+            <p class="text-gray-600 mb-4">Incluye tours ecológicos, snorkel y caminatas por la selva.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-400 line-through text-lg">$1,800,000</span>
+              <span class="text-2xl font-bold text-accent-green">$1,530,000</span>
+            </div>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                4 noches en habitación estándar
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Tour guiado por la selva
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Equipo de snorkel incluido
+              </li>
+            </ul>
+            <a href="/contacto" class="block w-full bg-gradient-to-r from-accent-green to-accent-blue text-white text-center py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+              Reservar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Promoción 3: Relax Total -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="relative">
+            <div class="h-48 bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="absolute top-4 right-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              -25%
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Relax Total</h3>
+            <p class="text-gray-600 mb-4">Dedícate descansar con spa, masajes y tratamientos de bienestar.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-400 line-through text-lg">$2,200,000</span>
+              <span class="text-2xl font-bold text-accent-green">$1,650,000</span>
+            </div>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                5 noches en suite spa
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                3 sesiones de masaje
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Acceso ilimitado al spa
+              </li>
+            </ul>
+            <a href="/contacto" class="block w-full bg-gradient-to-r from-accent-green to-accent-blue text-white text-center py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+              Reservar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Promoción 4: Familia -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="relative">
+            <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <div class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              Niños Gratis
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Plan Familiar</h3>
+            <p class="text-gray-600 mb-4">Ideal para familias con actividades para todas las edades.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-400 line-through text-lg">$3,000,000</span>
+              <span class="text-2xl font-bold text-accent-green">$2,400,000</span>
+            </div>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                4 noches en habitación familiar
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Niños menores de 12 gratis
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Actividades infantiles
+              </li>
+            </ul>
+            <a href="/contacto" class="block w-full bg-gradient-to-r from-accent-green to-accent-blue text-white text-center py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+              Reservar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Promoción 5: Temporada Baja -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="relative">
+            <div class="h-48 bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="absolute top-4 right-4 bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              -30%
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Temporada Baja</h3>
+            <p class="text-gray-600 mb-4">Aprovecha los mejores precios en temporada baja.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-400 line-through text-lg">$1,500,000</span>
+              <span class="text-2xl font-bold text-accent-green">$1,050,000</span>
+            </div>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                3 noches en habitación estándar
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Desayuno buffet incluido
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Válido de mayo a noviembre
+              </li>
+            </ul>
+            <a href="/contacto" class="block w-full bg-gradient-to-r from-accent-green to-accent-blue text-white text-center py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+              Reservar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Promoción 6: Early Booking -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="relative">
+            <div class="h-48 bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
+              <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="absolute top-4 right-4 bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              -35%
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Early Booking</h3>
+            <p class="text-gray-600 mb-4">Reserva con 60 días de anticipación y obtén el mayor descuento.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-400 line-through text-lg">$2,800,000</span>
+              <span class="text-2xl font-bold text-accent-green">$1,820,000</span>
+            </div>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                4 noches en suite superior
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Reserva con 60 días de anticipación
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Flexibilidad para cambios
+              </li>
+            </ul>
+            <a href="/contacto" class="block w-full bg-gradient-to-r from-accent-green to-accent-blue text-white text-center py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+              Reservar Ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Términos y Condiciones -->
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Términos y Condiciones</h3>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <ul class="text-sm text-gray-600 space-y-3">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Las promociones están sujetas a disponibilidad y no son acumulables con otras ofertas.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Los precios mostrados incluyen impuestos y tasas de servicio.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Las cancelaciones deben realizarse con al menos 48 horas de anticipación.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Yalakú Lodge se reserva el derecho de modificar o suspender las promociones sin previo aviso.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -12,18 +12,25 @@ const firebaseConfig = {
   measurementId: import.meta.env.PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
+console.log('Firebase Config:', firebaseConfig);
+
 let app: FirebaseApp;
 let db: Firestore;
 let storage: FirebaseStorage;
 
 if (!getApps().length) {
+  console.log('Inicializando Firebase...');
   app = initializeApp(firebaseConfig);
   db = getFirestore(app);
   storage = getStorage(app);
+  console.log('Firebase inicializado correctamente');
 } else {
+  console.log('Firebase ya estaba inicializado');
   app = getApps()[0];
   db = getFirestore(app);
   storage = getStorage(app);
 }
+
+console.log('Storage bucket:', storage);
 
 export { app, db, storage };
