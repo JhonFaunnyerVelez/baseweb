@@ -12,11 +12,26 @@ const whatsappLink = generateWhatsAppLink(settings.whatsappNumber);
   title="Contacto"
   description="Contáctanos para reservar tu estadía en Yalakú Lodge o resolver cualquier duda"
 >
-  <section class="relative h-[40vh] bg-gradient-to-br from-teal-800 to-teal-600 flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/30"></div>
+  <section class="relative h-[60vh] bg-gradient-to-br from-teal-800 to-teal-600 flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-black/40"></div>
     <div class="relative z-10 text-center text-white px-4">
-      <h1 class="text-5xl md:text-6xl font-bold mb-4">Contacto</h1>
-      <p class="text-xl md:text-2xl">Estamos aquí para ayudarte</p>
+      <div class="max-w-4xl mx-auto animate-fade-in">
+        <div class="inline-flex items-center gap-3 px-6 py-3 bg-teal-500/30 backdrop-blur-md rounded-full mb-6">
+          <svg class="w-6 h-6 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-teal-100 font-semibold">Contáctanos</span>
+        </div>
+        <h1 class="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-teal-200 via-cyan-100 to-blue-200 bg-clip-text text-transparent">Contacto</h1>
+        <p class="text-xl md:text-2xl text-white/95 max-w-2xl mx-auto leading-relaxed">
+          Estamos aquí para ayudarte
+        </p>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+      <svg class="w-6 h-6 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
     </div>
   </section>
 
@@ -153,3 +168,28 @@ const whatsappLink = generateWhatsAppLink(settings.whatsappNumber);
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

@@ -2,6 +2,16 @@
 import BaseLayout from '../layouts/main.astro';
 import Gallery from '../components/Gallery.astro';
 import { getExperiences } from '../lib/repositories/experiences';
+import { getGallery, getExperienciasBannerImages } from '../lib/repositories/gallery';
+
+// Obtener imágenes del banner (desde experiencias/bannerexperiencias)
+const bannerImages = await getExperienciasBannerImages();
+console.log('=== PÁGINA EXPERIENCIAS CARGANDO ===');
+console.log('Imágenes del banner cargadas:', bannerImages.length);
+
+// Obtener imágenes de la galería (desde experiencias)
+const galleryImages = await getGallery('experiencias');
+console.log('Imágenes de la galería cargadas:', galleryImages.length);
 
 const experiences = await getExperiences();
 ---
@@ -10,12 +20,84 @@ const experiences = await getExperiences();
   title="Experiencias"
   description="Descubre las experiencias únicas que Yalakú Lodge tiene para ti en Capurganá"
 >
-  <section class="relative h-[50vh] bg-gradient-to-br from-blue-800 to-blue-600 flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/30"></div>
-    <div class="relative z-10 text-center text-white px-4">
-      <h1 class="text-5xl md:text-6xl font-bold mb-4">Experiencias</h1>
-      <p class="text-xl md:text-2xl">Aventuras que conectan con la naturaleza</p>
+  <!-- Banner Carrusel con imágenes de experiencias -->
+  <section class="relative h-[70vh] overflow-hidden">
+    <!-- Carrusel de imágenes -->
+    <div class="experiencias-carousel absolute inset-0">
+      {bannerImages.slice(0, 6).map((image, index) => (
+        <div 
+          class={`carousel-slide absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+          data-slide={index}
+        >
+          {image.type === 'video' ? (
+            <video 
+              src={image.url} 
+              class="w-full h-full object-cover experiencias-banner-video"
+              muted
+              loop
+              playsinline
+              autoplay
+              data-video-id={image.id}
+            />
+          ) : (
+            <img 
+              src={image.url} 
+              alt={`Experiencias banner ${index + 1}`}
+              class="w-full h-full object-cover"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+          )}
+          <div class="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-black/60"></div>
+        </div>
+      ))}
     </div>
+    
+    <!-- Contenido sobre el carrusel -->
+    <div class="relative z-10 h-full flex items-center justify-center text-center text-white px-4">
+      <div class="max-w-4xl mx-auto animate-fade-in">
+        <div class="inline-flex items-center gap-3 px-6 py-3 bg-blue-500/30 backdrop-blur-md rounded-full mb-6">
+          <svg class="w-6 h-6 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-blue-100 font-semibold">Aventuras Únicas</span>
+        </div>
+        <h1 class="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-200 via-cyan-100 to-sky-200 bg-clip-text text-transparent drop-shadow-2xl">Experiencias</h1>
+        <p class="text-xl md:text-2xl text-white/95 max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
+          Aventuras que conectan con la naturaleza
+        </p>
+      </div>
+    </div>
+    
+    <!-- Indicadores del carrusel -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
+      {bannerImages.slice(0, 6).map((_, index) => (
+        <button 
+          class={`carousel-indicator w-2 h-2 rounded-full transition-all duration-300 ${
+            index === 0 ? 'bg-white w-8' : 'bg-white/50 hover:bg-white/80'
+          }`}
+          data-slide-to={index}
+          aria-label={`Ir a imagen ${index + 1}`}
+        ></button>
+      ))}
+    </div>
+    
+    <!-- Botones de navegación -->
+    <button 
+      class="carousel-prev absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 backdrop-blur-md text-white p-3 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110"
+      aria-label="Imagen anterior"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <button 
+      class="carousel-next absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 backdrop-blur-md text-white p-3 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110"
+      aria-label="Imagen siguiente"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
   </section>
 
   <section class="py-16 bg-white">
@@ -183,6 +265,165 @@ const experiences = await getExperiences();
     </div>
   </section>
 
+  <!-- Galería de Experiencias con Videos -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 via-cyan-50 to-sky-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-cyan-600 to-sky-600 bg-clip-text text-transparent mb-6 animate-fade-in">
+          Galería de Aventuras
+        </h2>
+        <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed animate-fade-in-delay">
+          Explora nuestros videos y fotos de las experiencias únicas que te esperan en Capurganá
+        </p>
+        <div class="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg animate-fade-in-delay-2">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-sm font-medium text-gray-700">Aventuras sin límites</span>
+        </div>
+      </div>
+      
+      <!-- Galería Masonry Premium con Videos -->
+      <div class="masonry-gallery max-w-7xl mx-auto">
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+          {galleryImages.map((image, index) => (
+            <div class="experience-item group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-700 cursor-pointer transform hover:scale-[1.03] animate-fade-in-up">
+              <div class="relative">
+                {image.type === 'video' ? (
+                  <!-- Video element -->
+                  <video 
+                    src={image.url} 
+                    class="w-full object-cover transition-all duration-700 group-hover:scale-110 experiencia-video"
+                    style="aspect-ratio: auto; max-height: 450px;"
+                    muted
+                    loop
+                    playsinline
+                    data-video-id={image.id}
+                  />
+                ) : (
+                  <!-- Image element -->
+                  <img 
+                    src={image.url} 
+                    alt={image.caption}
+                    class="w-full object-cover transition-all duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    style="aspect-ratio: auto; max-height: 450px;"
+                  />
+                )}
+                
+                <!-- Video indicator -->
+                {image.type === 'video' && (
+                  <div class="absolute top-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                )}
+                
+                <!-- Overlay con información -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <div class="flex items-center gap-3 text-white mb-4">
+                      <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                      </svg>
+                      <span class="text-sm font-medium tracking-wide">
+                        {image.type === 'video' ? `Video ${index + 1}` : `Experiencia ${index + 1}`}
+                      </span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">
+                      {image.caption?.split(' - ')[0] || (image.type === 'video' ? 'Video Tour' : 'Aventura Inolvidable')}
+                    </h3>
+                    <p class="text-white/95 text-lg leading-relaxed mb-6">
+                      {image.caption?.split(' - ')[1] || (image.type === 'video' ? 'Recorrido virtual por nuestra experiencia' : 'Una aventura inolvidable')}
+                    </p>
+                    
+                    <!-- Características -->
+                    <div class="flex flex-wrap gap-3 mb-6">
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">Guía Experta</span>
+                      </div>
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">Seguro</span>
+                      </div>
+                      <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="text-white text-sm font-medium">Fotos</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Botones de acción -->
+                    <div class="flex items-center gap-4">
+                      <button class="bg-white/20 backdrop-blur-md text-white px-6 py-3 rounded-full hover:bg-white/30 transition-all duration-300 group-hover:scale-110">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                        </svg>
+                        <span class="text-sm font-medium">
+                          {image.type === 'video' ? 'Ver Video' : 'Explorar'}
+                        </span>
+                      </button>
+                      <a 
+                        href="https://wa.me/573024567891?text=Hola%20Yalakú%20Lodge,%20quiero%20reservar%20${image.type === 'video' ? 'esta experiencia' : 'la experiencia ' + (index + 1)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-6 py-3 rounded-full hover:shadow-xl transition-all duration-300 group-hover:scale-110 font-semibold"
+                      >
+                        Reservar
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Número de experiencia/video -->
+                <div class="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div class="bg-blue-600/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold">
+                    {image.type === 'video' ? `VIDEO ${index + 1}` : `#${index + 1}`}
+                  </div>
+                </div>
+
+                <!-- Badge destacado -->
+                <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div class="bg-cyan-600/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold">
+                    {image.type === 'video' ? 'Tour Virtual' : 'Disponible'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Estadísticas -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-5xl mx-auto">
+        <div class="text-center p-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up">
+          <div class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-2">{galleryImages.length}</div>
+          <div class="text-sm text-gray-600 font-medium">Aventuras</div>
+        </div>
+        <div class="text-center p-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay">
+          <div class="text-3xl font-bold text-cyan-600 mb-2">∞</div>
+          <div class="text-sm text-gray-600 font-medium">Posibilidades</div>
+        </div>
+        <div class="text-center p-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay-2">
+          <div class="text-3xl font-bold text-blue-600 mb-2">100%</div>
+          <div class="text-sm text-gray-600 font-medium">Seguro</div>
+        </div>
+        <div class="text-center p-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay-3">
+          <div class="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent mb-2">5★</div>
+          <div class="text-sm text-gray-600 font-medium">Inolvidable</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="py-16 bg-gradient-to-br from-primary/10 to-green-50">
     <div class="container mx-auto px-4 text-center">
       <h2 class="text-3xl font-bold text-gray-900 mb-6">Planea Tu Aventura</h2>
@@ -198,3 +439,348 @@ const experiences = await getExperiences();
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  // Carrusel del banner de experiencias
+  const slides = document.querySelectorAll('.experiencias-carousel .carousel-slide');
+  const indicators = document.querySelectorAll('.experiencias-carousel .carousel-indicator');
+  const prevBtn = document.querySelector('.carousel-prev');
+  const nextBtn = document.querySelector('.carousel-next');
+  
+  let currentSlide = 0;
+  const totalSlides = slides.length;
+  let autoplayInterval: number;
+  
+  if (totalSlides === 0) return;
+  
+  function showSlide(index: number) {
+    // Asegurar que el índice esté en rango
+    currentSlide = (index + totalSlides) % totalSlides;
+    
+    // Actualizar slides
+    slides.forEach((slide, i) => {
+      if (i === currentSlide) {
+        slide.classList.remove('opacity-0');
+        slide.classList.add('opacity-100');
+      } else {
+        slide.classList.remove('opacity-100');
+        slide.classList.add('opacity-0');
+      }
+    });
+    
+    // Actualizar indicadores
+    indicators.forEach((indicator, i) => {
+      if (i === currentSlide) {
+        indicator.classList.remove('bg-white/50', 'w-2');
+        indicator.classList.add('bg-white', 'w-8');
+      } else {
+        indicator.classList.remove('bg-white', 'w-8');
+        indicator.classList.add('bg-white/50', 'w-2');
+      }
+    });
+  }
+  
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+  
+  function prevSlide() {
+    showSlide(currentSlide - 1);
+  }
+  
+  function startAutoplay() {
+    autoplayInterval = window.setInterval(nextSlide, 5000); // Cambiar cada 5 segundos
+  }
+  
+  function stopAutoplay() {
+    if (autoplayInterval) {
+      clearInterval(autoplayInterval);
+    }
+  }
+  
+  function resetAutoplay() {
+    stopAutoplay();
+    startAutoplay();
+  }
+  
+  // Event listeners para botones de navegación
+  nextBtn?.addEventListener('click', () => {
+    nextSlide();
+    resetAutoplay();
+  });
+  
+  prevBtn?.addEventListener('click', () => {
+    prevSlide();
+    resetAutoplay();
+  });
+  
+  // Event listeners para indicadores
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      showSlide(index);
+      resetAutoplay();
+    });
+  });
+  
+  // Pausar autoplay al hacer hover
+  const carouselSection = document.querySelector('.experiencias-carousel');
+  carouselSection?.addEventListener('mouseenter', stopAutoplay);
+  carouselSection?.addEventListener('mouseleave', startAutoplay);
+  
+  // Iniciar autoplay
+  startAutoplay();
+  
+  // Detener autoplay si el usuario prefiere movimiento reducido
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stopAutoplay();
+  }
+
+  // Manejar videos del banner
+  const bannerVideos = document.querySelectorAll('.experiencias-banner-video') as NodeListOf<HTMLVideoElement>;
+  
+  bannerVideos.forEach((video: HTMLVideoElement) => {
+    // Asegurar que el video tenga las dimensiones correctas
+    video.style.width = '100%';
+    video.style.height = '100%';
+    video.style.objectFit = 'cover';
+    
+    // Cargar metadata del video
+    video.addEventListener('loadedmetadata', () => {
+      console.log(`Video banner ${video.dataset.videoId} cargado: ${video.videoWidth}x${video.videoHeight}`);
+    });
+    
+    // Manejar errores de carga
+    video.addEventListener('error', (e: any) => {
+      console.error(`Error cargando video banner ${video.dataset.videoId}:`, e);
+    });
+  });
+
+  // Manejar videos de la galería
+  const experienceVideos = document.querySelectorAll('.experiencia-video') as NodeListOf<HTMLVideoElement>;
+  
+  experienceVideos.forEach((video: HTMLVideoElement) => {
+    // Asegurar que el video tenga las dimensiones correctas
+    video.style.width = '100%';
+    video.style.height = '450px';
+    video.style.objectFit = 'cover';
+    
+    // Cargar metadata del video
+    video.addEventListener('loadedmetadata', () => {
+      console.log(`Video experiencia ${video.dataset.videoId} cargado: ${video.videoWidth}x${video.videoHeight}`);
+    });
+    
+    // Manejar errores de carga
+    video.addEventListener('error', (e: any) => {
+      console.error(`Error cargando video experiencia ${video.dataset.videoId}:`, e);
+    });
+    
+    // Reproducir video al hacer hover
+    const parent = video.closest('.experience-item');
+    if (parent) {
+      parent.addEventListener('mouseenter', () => {
+        video.play().catch((e: any) => console.log('Error reproduciendo video:', e));
+      });
+      
+      parent.addEventListener('mouseleave', () => {
+        video.pause();
+      });
+    }
+  });
+
+  // Lightbox premium interactivo para experiencias (con soporte para videos)
+  document.addEventListener('DOMContentLoaded', () => {
+    const experienceItems = document.querySelectorAll('.experience-item');
+    
+    experienceItems.forEach((item, index: number) => {
+      item.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('button') || (e.target as HTMLElement).closest('a')) return; // Evitar conflicto con botones y enlaces
+        
+        const img = item.querySelector('img');
+        const video = item.querySelector('video');
+        const itemType = video ? 'video' : 'image';
+        const mediaElement = video || img;
+        
+        if (mediaElement) {
+          const src = itemType === 'video' ? (video as HTMLVideoElement).src : (img as HTMLImageElement).src;
+          const alt = itemType === 'video' ? `Video ${index + 1}` : (img as HTMLImageElement).alt;
+          createExperienceLightbox(src, alt, index, itemType);
+        }
+      });
+    });
+
+    function createExperienceLightbox(src: string, alt: string, index: number, type: 'image' | 'video' = 'image') {
+      const lightbox = document.createElement('div');
+      lightbox.className = 'experience-lightbox fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-all duration-500';
+      
+      const mediaContent = type === 'video' 
+        ? `<video src="${src}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" controls autoplay playsinline muted></video>`
+        : `<img src="${src}" alt="${alt}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />`;
+      
+      lightbox.innerHTML = `
+        <div class="relative max-w-7xl max-h-full">
+          <!-- Botones de navegación -->
+          <button class="lightbox-nav-prev absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md text-white p-4 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button class="lightbox-nav-next absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md text-white p-4 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+          
+          <!-- Botón cerrar -->
+          <button class="close-lightbox absolute -top-16 right-0 text-white/80 hover:text-white transition-all duration-300 p-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+          
+          <!-- Media content -->
+          ${mediaContent}
+          
+          <!-- Contador y botones de acción -->
+          <div class="absolute -bottom-16 left-0 right-0 text-center">
+            <div class="inline-flex items-center gap-6 px-8 py-4 bg-white/20 backdrop-blur-md rounded-full">
+              <span class="text-white/90 text-sm font-medium">${type === 'video' ? 'Video' : 'Experiencia'} ${index + 1} de ${experienceItems.length}</span>
+              <a href="https://wa.me/573024567891?text=Hola%20Yalakú%20Lodge,%20quiero%20reservar%20${type === 'video' ? 'esta experiencia' : 'la experiencia ' + (index + 1)}" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-6 py-2 rounded-full hover:shadow-xl transition-all duration-300 font-semibold">
+                Reservar Ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(lightbox);
+      document.body.style.overflow = 'hidden';
+      
+      // Si es video, pausar otros videos y reproducir este
+      if (type === 'video') {
+        const lightboxVideo = lightbox.querySelector('video') as HTMLVideoElement;
+        if (lightboxVideo) {
+          // Pausar todos los videos de la galería
+          document.querySelectorAll('.experiencia-video').forEach((v) => (v as HTMLVideoElement).pause());
+          // Reproducir video del lightbox
+          lightboxVideo.play().catch((e: any) => console.log('Error reproduciendo video en lightbox:', e));
+        }
+      }
+      
+      // Animación de entrada
+      requestAnimationFrame(() => {
+        lightbox.classList.remove('opacity-0');
+        lightbox.classList.add('opacity-100');
+      });
+      
+      const closeLightbox = () => {
+        // Pausar video si existe
+        const lightboxVideo = lightbox.querySelector('video') as HTMLVideoElement;
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+        }
+        
+        lightbox.classList.add('opacity-0');
+        lightbox.classList.remove('opacity-100');
+        setTimeout(() => {
+          lightbox.remove();
+          document.body.style.overflow = '';
+        }, 500);
+      };
+      
+      // Event listeners
+      lightbox.querySelector('.close-lightbox')?.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateExperienceLightbox(-1);
+        if (e.key === 'ArrowRight') navigateExperienceLightbox(1);
+      }, { once: false });
+      
+      function navigateExperienceLightbox(direction: number) {
+        const newIndex = (index + direction + experienceItems.length) % experienceItems.length;
+        const newItem = experienceItems[newIndex];
+        
+        if (newItem) {
+          const newImg = newItem.querySelector('img');
+          const newVideo = newItem.querySelector('video');
+          const newType = newVideo ? 'video' : 'image';
+          const newMediaElement = newVideo || newImg;
+          
+          if (newMediaElement) {
+            const newSrc = newType === 'video' ? (newVideo as HTMLVideoElement).src : (newImg as HTMLImageElement).src;
+            const newAlt = newType === 'video' ? `Video ${newIndex + 1}` : (newImg as HTMLImageElement).alt;
+            
+            // Actualizar contenido del lightbox
+            const mediaContainer = lightbox.querySelector('.relative');
+            if (mediaContainer) {
+              const newMediaContent = newType === 'video' 
+                ? `<video src="${newSrc}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" controls autoplay playsinline muted></video>`
+                : `<img src="${newSrc}" alt="${newAlt}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />`;
+              
+              // Reemplazar solo el contenido media, manteniendo botones
+              const currentMedia = mediaContainer.querySelector('img, video');
+              if (currentMedia) {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = newMediaContent;
+                const newMedia = tempDiv.firstChild;
+                if (newMedia) {
+                  currentMedia.replaceWith(newMedia);
+                  
+                  // Si es video, reproducirlo
+                  if (newType === 'video') {
+                    const video = newMedia as HTMLVideoElement;
+                    video.play().catch((e: any) => console.log('Error reproduciendo video:', e));
+                  }
+                }
+              }
+              
+              // Actualizar contador
+              const counter = lightbox.querySelector('.text-white\\/90');
+              if (counter) {
+                counter.textContent = `${newType === 'video' ? 'Video' : 'Experiencia'} ${newIndex + 1} de ${experienceItems.length}`;
+              }
+              
+              // Actualizar botón de reserva
+              const reserveBtn = lightbox.querySelector('a');
+              if (reserveBtn) {
+                const href = "https://wa.me/573024567891?text=Hola%20Yalakú%20Lodge,%20quiero%20reservar%20" + (newType === 'video' ? 'esta experiencia' : 'la experiencia ' + (newIndex + 1));
+                reserveBtn.setAttribute('href', href);
+              }
+            }
+          }
+        }
+      }
+      
+      lightbox.querySelector('.lightbox-nav-prev')?.addEventListener('click', () => navigateExperienceLightbox(-1));
+      lightbox.querySelector('.lightbox-nav-next')?.addEventListener('click', () => navigateExperienceLightbox(1));
+    }
+  });
+</script>

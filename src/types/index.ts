@@ -103,6 +103,7 @@ export interface GalleryItem {
   caption?: string;
   category: string;
   order: number;
+  type?: 'image' | 'video' | 'unknown';
 }
 
 export interface Highlight {

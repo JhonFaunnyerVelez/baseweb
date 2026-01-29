@@ -60,23 +60,25 @@ const navItems = [
 ---
 
 <header class="header sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-gradient-to-r from-accent-green/20 to-accent-blue/20">
-  <div class="container mx-auto px-6 lg:px-8 py-5">
+  <div class="container mx-auto px-4 lg:px-8 py-4">
     <div class="flex items-center justify-between">
-      <a href="/" class="logo-link flex items-center gap-3 transition-all hover:scale-105 group">
-        <div class="bg-gradient-to-br from-accent-green via-accent-cyan to-accent-blue p-3 rounded-2xl shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:rotate-3">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-2xl font-bold bg-gradient-to-r from-accent-green to-accent-blue bg-clip-text text-transparent leading-tight">Yalakú</span>
-          <span class="text-sm text-accent-green/80 font-semibold tracking-wide">Lodge</span>
-        </div>
-      </a>
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <a href="/" class="logo-link flex items-center gap-3 transition-all hover:scale-105 group">
+          <div class="bg-gradient-to-br from-accent-green via-accent-cyan to-accent-blue p-3 rounded-2xl shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:rotate-3">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl font-bold bg-gradient-to-r from-accent-green to-accent-blue bg-clip-text text-transparent leading-tight">Yalakú</span>
+            <span class="text-sm text-accent-green/80 font-semibold tracking-wide">Lodge</span>
+          </div>
+        </a>
+      </div>
 
-      <div class="hidden lg:block flex-1 mx-8"></div>
-
-      <nav class="hidden lg:flex items-center gap-1 bg-gradient-to-r from-accent-green/5 to-accent-blue/5 p-3 rounded-2xl shadow-inner">
+      <!-- Menú de navegación -->
+      <nav class="hidden lg:flex items-center flex-1 justify-center gap-1 bg-gradient-to-r from-accent-green/5 to-accent-blue/5 p-3 rounded-2xl shadow-inner mx-8">
         {navItems.map(item => (
           <a 
             href={item.href}
@@ -97,7 +99,8 @@ const navItems = [
         ))}
       </nav>
 
-      <div class="flex items-center gap-4">
+      <!-- Botones de acción -->
+      <div class="flex items-center gap-3">
         <a 
           href={getWhatsAppLink('primary', 'Hola%20Yalakú%20Lodge,%20quiero%20reservar%20una%20habitación')}
           target="_blank"

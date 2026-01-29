@@ -1,30 +1,100 @@
 ---
 import BaseLayout from '../layouts/main.astro';
-import { getGallery } from '../lib/repositories/gallery';
+import { getGallery, getAlojamientoBannerImages } from '../lib/repositories/gallery';
 import { getWhatsAppLink } from '../config/contact';
 
+// Obtener imágenes del banner (desde alojamiento/banneralojamiento)
+const bannerImages = await getAlojamientoBannerImages();
+console.log('=== PÁGINA ALOJAMIENTO CARGANDO ===');
+console.log('Imágenes del banner cargadas:', bannerImages.length);
+
+// Obtener imágenes de la galería (desde alojamiento)
 const galleryImages = await getGallery('alojamiento');
-console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
+console.log('Imágenes de la galería cargadas:', galleryImages.length);
 ---
 
 <BaseLayout 
   title="Alojamiento"
   description="Descubre nuestras habitaciones diseñadas para tu confort y descanso en Yalakú Lodge"
 >
-  <section class="relative h-[60vh] bg-gradient-to-br from-accent-green via-accent-cyan to-accent-blue flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/40"></div>
-    <div class="relative z-10 text-center text-white px-4">
-      <h1 class="text-6xl md:text-7xl font-bold mb-6 animate-fade-in">Alojamiento Sagrado</h1>
-      <p class="text-2xl md:text-3xl max-w-2xl mx-auto animate-fade-in-delay">
-        Espacios donde los sueños descansan bajo las estrellas del Caribe
-      </p>
-      <div class="mt-8 inline-flex items-center gap-3 px-8 py-4 bg-white/20 backdrop-blur-md rounded-full shadow-xl animate-fade-in-delay-2">
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-        </svg>
-        <span class="text-white font-medium">6 Refugios de Paz</span>
+  <!-- Banner Carrusel con imágenes del alojamiento -->
+  <section class="relative h-[70vh] overflow-hidden">
+    <!-- Carrusel de imágenes -->
+    <div class="alojamiento-carousel absolute inset-0">
+      {bannerImages.slice(0, 6).map((image, index) => (
+        <div 
+          class={`carousel-slide absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+          data-slide={index}
+        >
+          {image.type === 'video' ? (
+            <video 
+              src={image.url} 
+              class="w-full h-full object-cover alojamiento-banner-video"
+              muted
+              loop
+              playsinline
+              autoplay
+              data-video-id={image.id}
+            />
+          ) : (
+            <img 
+              src={image.url} 
+              alt={`Alojamiento banner ${index + 1}`}
+              class="w-full h-full object-cover"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+          )}
+          <div class="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-black/60"></div>
+        </div>
+      ))}
+    </div>
+    
+    <!-- Contenido sobre el carrusel -->
+    <div class="relative z-10 h-full flex items-center justify-center text-center text-white px-4">
+      <div class="max-w-4xl mx-auto animate-fade-in">
+        <div class="inline-flex items-center gap-3 px-6 py-3 bg-emerald-500/30 backdrop-blur-md rounded-full mb-6">
+          <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="text-emerald-100 font-semibold">6 Refugios de Paz</span>
+        </div>
+        <h1 class="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-emerald-200 via-lime-100 to-cyan-200 bg-clip-text text-transparent drop-shadow-2xl">Alojamiento Sagrado</h1>
+        <p class="text-xl md:text-2xl text-white/95 max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
+          Espacios donde los sueños descansan bajo las estrellas del Caribe
+        </p>
       </div>
     </div>
+    
+    <!-- Indicadores del carrusel -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
+      {bannerImages.slice(0, 6).map((_, index) => (
+        <button 
+          class={`carousel-indicator w-2 h-2 rounded-full transition-all duration-300 ${
+            index === 0 ? 'bg-white w-8' : 'bg-white/50 hover:bg-white/80'
+          }`}
+          data-slide-to={index}
+          aria-label={`Ir a imagen ${index + 1}`}
+        ></button>
+      ))}
+    </div>
+    
+    <!-- Botones de navegación -->
+    <button 
+      class="carousel-prev absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 backdrop-blur-md text-white p-3 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110"
+      aria-label="Imagen anterior"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <button 
+      class="carousel-next absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 backdrop-blur-md text-white p-3 rounded-full hover:bg-white/30 transition-all duration-300 hover:scale-110"
+      aria-label="Imagen siguiente"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
   </section>
 
   <!-- Introducción poética -->
@@ -49,7 +119,7 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
           </div>
           <div class="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl animate-fade-in-up-delay-2">
             <div class="text-3xl font-bold text-accent-cyan mb-2">🌿</div>
-            <div class="text-sm text-gray-600">Balcones Privados</div>
+            <div class="text-sm text-gray-600">Vistas Naturales</div>
           </div>
           <div class="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl animate-fade-in-up-delay-3">
             <div class="text-3xl font-bold text-accent-green mb-2">📶</div>
@@ -73,19 +143,42 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
         </p>
       </div>
 
-      <!-- Galería Masonry Premium -->
+      <!-- Galería Masonry Premium con Videos -->
       <div class="masonry-gallery max-w-7xl mx-auto">
         <div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
           {galleryImages.map((image, index) => (
             <div class="room-item group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-700 cursor-pointer transform hover:scale-[1.03] animate-fade-in-up">
               <div class="relative">
-                <img 
-                  src={image.url} 
-                  alt={image.caption}
-                  class="w-full object-cover transition-all duration-700 group-hover:scale-110"
-                  loading="lazy"
-                  style="aspect-ratio: auto; max-height: 500px;"
-                />
+                {image.type === 'video' ? (
+                  <!-- Video element -->
+                  <video 
+                    src={image.url} 
+                    class="w-full object-cover transition-all duration-700 group-hover:scale-110 alojamiento-room-video"
+                    style="aspect-ratio: auto; max-height: 500px;"
+                    muted
+                    loop
+                    playsinline
+                    data-video-id={image.id}
+                  />
+                ) : (
+                  <!-- Image element -->
+                  <img 
+                    src={image.url} 
+                    alt={image.caption}
+                    class="w-full object-cover transition-all duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    style="aspect-ratio: auto; max-height: 500px;"
+                  />
+                )}
+                
+                <!-- Video indicator -->
+                {image.type === 'video' && (
+                  <div class="absolute top-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                )}
                 
                 <!-- Overlay con información -->
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
@@ -94,10 +187,16 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
                       <svg class="w-6 h-6 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                       </svg>
-                      <span class="text-sm font-medium tracking-wide">Habitación {index + 1}</span>
+                      <span class="text-sm font-medium tracking-wide">
+                        {image.type === 'video' ? `Video ${index + 1}` : `Habitación ${index + 1}`}
+                      </span>
                     </div>
-                    <h3 class="text-2xl font-bold text-white mb-3">{image.caption?.split(' - ')[0] || 'Refugio Sagrado'}</h3>
-                    <p class="text-white/95 text-lg leading-relaxed mb-6">{image.caption?.split(' - ')[1] || 'Un espacio mágico'}</p>
+                    <h3 class="text-2xl font-bold text-white mb-3">
+                      {image.caption?.split(' - ')[0] || (image.type === 'video' ? 'Video Tour' : 'Refugio Sagrado')}
+                    </h3>
+                    <p class="text-white/95 text-lg leading-relaxed mb-6">
+                      {image.caption?.split(' - ')[1] || (image.type === 'video' ? 'Recorrido virtual por nuestro espacio' : 'Un espacio mágico')}
+                    </p>
                     
                     <!-- Características -->
                     <div class="flex flex-wrap gap-3 mb-6">
@@ -121,9 +220,10 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
                       </div>
                       <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                         </svg>
-                        <span class="text-white text-sm font-medium">Balcón Privado</span>
+                        <span class="text-white text-sm font-medium">Vistas Naturales</span>
                       </div>
                       <div class="flex items-center gap-2 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -134,16 +234,18 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
                       </div>
                     </div>
                     
-                    <!-- Botón expandir -->
+                    <!-- Botones de acción -->
                     <div class="flex items-center gap-4">
                       <button class="bg-white/20 backdrop-blur-md text-white px-6 py-3 rounded-full hover:bg-white/30 transition-all duration-300 group-hover:scale-110">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
                         </svg>
-                        <span class="text-sm font-medium">Explorar</span>
+                        <span class="text-sm font-medium">
+                          {image.type === 'video' ? 'Ver Video' : 'Explorar'}
+                        </span>
                       </button>
                       <a 
-                        href={getWhatsAppLink('primary', `Hola%20Yalakú%20Lodge,%20quiero%20reservar%20la%20habitación%20${index + 1}`)}
+                        href={getWhatsAppLink('primary', `Hola%20Yalakú%20Lodge,%20quiero%20reservar%20${image.type === 'video' ? 'este espacio' : 'la habitación ' + (index + 1)}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="bg-gradient-to-r from-accent-green to-accent-blue text-white px-6 py-3 rounded-full hover:shadow-xl transition-all duration-300 group-hover:scale-110 font-semibold"
@@ -154,17 +256,17 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
                   </div>
                 </div>
 
-                <!-- Número de habitación -->
+                <!-- Número de habitación/video -->
                 <div class="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <div class="bg-accent-green/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold">
-                    #{index + 1}
+                    {image.type === 'video' ? `VIDEO ${index + 1}` : `#${index + 1}`}
                   </div>
                 </div>
 
                 <!-- Badge destacado -->
                 <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <div class="bg-accent-cyan/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold">
-                    Disponible
+                    {image.type === 'video' ? 'Tour Virtual' : 'Disponible'}
                   </div>
                 </div>
               </div>
@@ -214,8 +316,8 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
           </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Balcones Privados</h3>
-          <p class="text-gray-600">En todas las habitaciones</p>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Vistas Naturales</h3>
+          <p class="text-gray-600">Conexión con la naturaleza</p>
         </div>
 
         <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 animate-fade-in-up-delay-3">
@@ -265,12 +367,157 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
           </svg>
           Ver Disponibilidad
         </a>
-      </div>
     </div>
   </BaseLayout>
 
 <script>
-  // Lightbox premium interactivo para habitaciones
+  // Carrusel del banner de alojamiento
+  const slides = document.querySelectorAll('.alojamiento-carousel .carousel-slide');
+  const indicators = document.querySelectorAll('.alojamiento-carousel .carousel-indicator');
+  const prevBtn = document.querySelector('.carousel-prev');
+  const nextBtn = document.querySelector('.carousel-next');
+  
+  let currentSlide = 0;
+  const totalSlides = slides.length;
+  let autoplayInterval: number;
+  
+  if (totalSlides === 0) return;
+  
+  function showSlide(index: number) {
+    // Asegurar que el índice esté en rango
+    currentSlide = (index + totalSlides) % totalSlides;
+    
+    // Actualizar slides
+    slides.forEach((slide, i) => {
+      if (i === currentSlide) {
+        slide.classList.remove('opacity-0');
+        slide.classList.add('opacity-100');
+      } else {
+        slide.classList.remove('opacity-100');
+        slide.classList.add('opacity-0');
+      }
+    });
+    
+    // Actualizar indicadores
+    indicators.forEach((indicator, i) => {
+      if (i === currentSlide) {
+        indicator.classList.remove('bg-white/50', 'w-2');
+        indicator.classList.add('bg-white', 'w-8');
+      } else {
+        indicator.classList.remove('bg-white', 'w-8');
+        indicator.classList.add('bg-white/50', 'w-2');
+      }
+    });
+  }
+  
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+  
+  function prevSlide() {
+    showSlide(currentSlide - 1);
+  }
+  
+  function startAutoplay() {
+    autoplayInterval = window.setInterval(nextSlide, 5000); // Cambiar cada 5 segundos
+  }
+  
+  function stopAutoplay() {
+    if (autoplayInterval) {
+      clearInterval(autoplayInterval);
+    }
+  }
+  
+  function resetAutoplay() {
+    stopAutoplay();
+    startAutoplay();
+  }
+  
+  // Event listeners para botones de navegación
+  nextBtn?.addEventListener('click', () => {
+    nextSlide();
+    resetAutoplay();
+  });
+  
+  prevBtn?.addEventListener('click', () => {
+    prevSlide();
+    resetAutoplay();
+  });
+  
+  // Event listeners para indicadores
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      showSlide(index);
+      resetAutoplay();
+    });
+  });
+  
+  // Pausar autoplay al hacer hover
+  const carouselSection = document.querySelector('.alojamiento-carousel');
+  carouselSection?.addEventListener('mouseenter', stopAutoplay);
+  carouselSection?.addEventListener('mouseleave', startAutoplay);
+  
+  // Iniciar autoplay
+  startAutoplay();
+  
+  // Detener autoplay si el usuario prefiere movimiento reducido
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stopAutoplay();
+  }
+  
+  // Manejar videos del banner
+  const bannerVideos = document.querySelectorAll('.alojamiento-banner-video') as NodeListOf<HTMLVideoElement>;
+  
+  bannerVideos.forEach((video: HTMLVideoElement) => {
+    // Asegurar que el video tenga las dimensiones correctas
+    video.style.width = '100%';
+    video.style.height = '100%';
+    video.style.objectFit = 'cover';
+    
+    // Cargar metadata del video
+    video.addEventListener('loadedmetadata', () => {
+      console.log(`Video banner ${video.dataset.videoId} cargado: ${video.videoWidth}x${video.videoHeight}`);
+    });
+    
+    // Manejar errores de carga
+    video.addEventListener('error', (e: any) => {
+      console.error(`Error cargando video banner ${video.dataset.videoId}:`, e);
+    });
+  });
+
+  // Manejar videos de la galería
+  const roomVideos = document.querySelectorAll('.alojamiento-room-video') as NodeListOf<HTMLVideoElement>;
+  
+  roomVideos.forEach((video: HTMLVideoElement) => {
+    // Asegurar que el video tenga las dimensiones correctas
+    video.style.width = '100%';
+    video.style.height = '500px';
+    video.style.objectFit = 'cover';
+    
+    // Cargar metadata del video
+    video.addEventListener('loadedmetadata', () => {
+      console.log(`Video habitación ${video.dataset.videoId} cargado: ${video.videoWidth}x${video.videoHeight}`);
+    });
+    
+    // Manejar errores de carga
+    video.addEventListener('error', (e: any) => {
+      console.error(`Error cargando video habitación ${video.dataset.videoId}:`, e);
+    });
+    
+    // Reproducir video al hacer hover
+    const parent = video.closest('.room-item');
+    if (parent) {
+      parent.addEventListener('mouseenter', () => {
+        video.play().catch((e: any) => console.log('Error reproduciendo video:', e));
+      });
+      
+      parent.addEventListener('mouseleave', () => {
+        video.pause();
+      });
+    }
+  });
+
+  // Lightbox premium interactivo para habitaciones (con soporte para videos)
   document.addEventListener('DOMContentLoaded', () => {
     const roomItems = document.querySelectorAll('.room-item');
     
@@ -279,15 +526,25 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
         if ((e.target as HTMLElement).closest('button') || (e.target as HTMLElement).closest('a')) return; // Evitar conflicto con botones y enlaces
         
         const img = item.querySelector('img');
-        if (img) {
-          createRoomLightbox(img.src, img.alt, index);
+        const video = item.querySelector('video');
+        const itemType = video ? 'video' : 'image';
+        const mediaElement = video || img;
+        
+        if (mediaElement) {
+          const src = itemType === 'video' ? (video as HTMLVideoElement).src : (img as HTMLImageElement).src;
+          const alt = itemType === 'video' ? `Video ${index + 1}` : (img as HTMLImageElement).alt;
+          createRoomLightbox(src, alt, index, itemType);
         }
       });
     });
 
-    function createRoomLightbox(src: string, alt: string, index: number) {
+    function createRoomLightbox(src: string, alt: string, index: number, type: 'image' | 'video' = 'image') {
       const lightbox = document.createElement('div');
       lightbox.className = 'room-lightbox fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-all duration-500';
+      
+      const mediaContent = type === 'video' 
+        ? `<video src="${src}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" controls autoplay playsinline muted></video>`
+        : `<img src="${src}" alt="${alt}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />`;
       
       lightbox.innerHTML = `
         <div class="relative max-w-7xl max-h-full">
@@ -310,14 +567,14 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
             </svg>
           </button>
           
-          <!-- Imagen -->
-          <img src="${src}" alt="${alt}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />
+          <!-- Media content -->
+          ${mediaContent}
           
           <!-- Contador y botones de acción -->
           <div class="absolute -bottom-16 left-0 right-0 text-center">
             <div class="inline-flex items-center gap-6 px-8 py-4 bg-white/20 backdrop-blur-md rounded-full">
-              <span class="text-white/90 text-sm font-medium">Habitación ${index + 1} de ${roomItems.length}</span>
-              <a href={getWhatsAppLink('primary', 'Hola%20Yalakú%20Lodge,%20quiero%20reservar%20la%20habitación%20' + (index + 1))} target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-accent-green to-accent-blue text-white px-6 py-2 rounded-full hover:shadow-xl transition-all duration-300 font-semibold">
+              <span class="text-white/90 text-sm font-medium">${type === 'video' ? 'Video' : 'Habitación'} ${index + 1} de ${roomItems.length}</span>
+              <a href="https://wa.me/573024567891?text=Hola%20Yalakú%20Lodge,%20quiero%20reservar%20${type === 'video' ? 'este espacio' : 'la habitación ' + (index + 1)}" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-accent-green to-accent-blue text-white px-6 py-2 rounded-full hover:shadow-xl transition-all duration-300 font-semibold">
                 Reservar Ahora
               </a>
             </div>
@@ -328,6 +585,17 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
       document.body.appendChild(lightbox);
       document.body.style.overflow = 'hidden';
       
+      // Si es video, pausar otros videos y reproducir este
+      if (type === 'video') {
+        const lightboxVideo = lightbox.querySelector('video') as HTMLVideoElement;
+        if (lightboxVideo) {
+          // Pausar todos los videos de la galería
+          document.querySelectorAll('.alojamiento-room-video').forEach((v) => (v as HTMLVideoElement).pause());
+          // Reproducir video del lightbox
+          lightboxVideo.play().catch((e: any) => console.log('Error reproduciendo video en lightbox:', e));
+        }
+      }
+      
       // Animación de entrada
       requestAnimationFrame(() => {
         lightbox.classList.remove('opacity-0');
@@ -335,6 +603,12 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
       });
       
       const closeLightbox = () => {
+        // Pausar video si existe
+        const lightboxVideo = lightbox.querySelector('video') as HTMLVideoElement;
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+        }
+        
         lightbox.classList.add('opacity-0');
         lightbox.classList.remove('opacity-100');
         setTimeout(() => {
@@ -357,16 +631,55 @@ console.log('Imágenes de alojamiento cargadas:', galleryImages.length);
       
       function navigateRoomLightbox(direction: number) {
         const newIndex = (index + direction + roomItems.length) % roomItems.length;
-        const newImg = roomItems[newIndex].querySelector('img');
-        if (newImg) {
-          const imgElement = lightbox.querySelector('img');
-          if (imgElement) {
-            imgElement.style.opacity = '0';
-            setTimeout(() => {
-              imgElement.src = newImg.src;
-              imgElement.alt = newImg.alt;
-              imgElement.style.opacity = '1';
-            }, 300);
+        const newItem = roomItems[newIndex];
+        
+        if (newItem) {
+          const newImg = newItem.querySelector('img');
+          const newVideo = newItem.querySelector('video');
+          const newType = newVideo ? 'video' : 'image';
+          const newMediaElement = newVideo || newImg;
+          
+          if (newMediaElement) {
+            const newSrc = newType === 'video' ? (newVideo as HTMLVideoElement).src : (newImg as HTMLImageElement).src;
+            const newAlt = newType === 'video' ? `Video ${newIndex + 1}` : (newImg as HTMLImageElement).alt;
+            
+            // Actualizar contenido del lightbox
+            const mediaContainer = lightbox.querySelector('.relative');
+            if (mediaContainer) {
+              const newMediaContent = newType === 'video' 
+                ? `<video src="${newSrc}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" controls autoplay playsinline muted></video>`
+                : `<img src="${newSrc}" alt="${newAlt}" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />`;
+              
+              // Reemplazar solo el contenido media, manteniendo botones
+              const currentMedia = mediaContainer.querySelector('img, video');
+              if (currentMedia) {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = newMediaContent;
+                const newMedia = tempDiv.firstChild;
+                if (newMedia) {
+                  currentMedia.replaceWith(newMedia);
+                  
+                  // Si es video, reproducirlo
+                  if (newType === 'video') {
+                    const video = newMedia as HTMLVideoElement;
+                    video.play().catch((e: any) => console.log('Error reproduciendo video:', e));
+                  }
+                }
+              }
+              
+              // Actualizar contador
+              const counter = lightbox.querySelector('.text-white\\/90');
+              if (counter) {
+                counter.textContent = `${newType === 'video' ? 'Video' : 'Habitación'} ${newIndex + 1} de ${roomItems.length}`;
+              }
+              
+              // Actualizar botón de reserva
+              const reserveBtn = lightbox.querySelector('a');
+              if (reserveBtn) {
+                const href = "https://wa.me/573024567891?text=Hola%20Yalakú%20Lodge,%20quiero%20reservar%20" + (newType === 'video' ? 'este espacio' : 'la habitación ' + (newIndex + 1));
+                reserveBtn.setAttribute('href', href);
+              }
+            }
           }
         }
       }
