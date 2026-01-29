@@ -2,9 +2,18 @@
 import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
 import { generateWhatsAppLink } from '../lib/utils/whatsapp';
 
+interface Props {
+  bannerUrl?: string;
+}
+
+const { bannerUrl } = Astro.props;
+
 const settings = await getSiteSettings() || getDefaultSettings();
 const videoUrl = settings.heroBanner.videoUrl;
 const whatsappLink = generateWhatsAppLink(settings.whatsappNumber);
+
+// Usar bannerUrl de la tabla inicio como imagen principal o fallback
+const mainImageUrl = bannerUrl || settings.heroBanner.fallbackImageUrl;
 ---
 
 <section class="hero-banner relative w-full h-screen overflow-hidden">

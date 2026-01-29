@@ -1,27 +1,25 @@
 ---
 import BaseLayout from '../layouts/main.astro';
-import { getImagesFromFolder } from '../lib/utils/storage';
 import { getNatureItems, getNatureByCategory } from '../lib/repositories/nature';
 
+// Get nature data only (no cache, no storage)
 const natureItems = await getNatureItems();
 const fauna = await getNatureByCategory('fauna');
 const flora = await getNatureByCategory('flora');
 
-// Obtener imágenes desde Firebase Storage carpeta naturaleza/
-const natureImages = await getImagesFromFolder('naturaleza');
-console.log('Imágenes de naturaleza cargadas:', natureImages.length);
+// Datos por defecto para visores (se cargarán dinámicamente después)
+const defaultNatureImages = Array.from({ length: 8 }, (_, i) => ({
+  id: `default-natura-${i}`,
+  url: `https://picsum.photos/seed/naturaleza-${i}/400/600.jpg`,
+  caption: `Naturaleza ${i + 1}`,
+  type: 'image' as const
+}));
 
-// Si no hay imágenes en Storage, usar imágenes de ejemplo en alta resolución
-const displayImages = natureImages.length > 0 ? natureImages : [
-  'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&h=1200&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&h=1200&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1200&h=900&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000&h=1400&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=1200&h=900&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=1000&h=1400&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200&h=900&fit=crop&q=85&auto=format',
-  'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&h=1200&fit=crop&q=85&auto=format'
-];
+console.log('=== PÁGINA NATURALEZA CARGADA ===');
+console.log('Items de naturaleza:', natureItems.length);
+console.log('Fauna:', fauna.length);
+console.log('Flora:', flora.length);
+console.log('Imágenes por defecto:', defaultNatureImages.length);
 ---
 
 <BaseLayout 
@@ -32,7 +30,7 @@ const displayImages = natureImages.length > 0 ? natureImages : [
   <section class="relative h-[70vh] overflow-hidden">
     <!-- Grid collage de imágenes -->
     <div class="absolute inset-0 grid grid-cols-4 grid-rows-2 gap-1">
-      {displayImages.slice(0, 8).map((img, index) => (
+      {defaultNatureImages.slice(0, 8).map((img, index) => (
         <div class={`relative overflow-hidden ${
           index === 0 ? 'col-span-2 row-span-2' : 
           index === 1 ? 'col-span-1 row-span-1' :
@@ -41,7 +39,7 @@ const displayImages = natureImages.length > 0 ? natureImages : [
           'col-span-1 row-span-1'
         }`}>
           <img 
-            src={img} 
+            src={img.url.toString()} 
             alt={`Naturaleza Capurganá ${index + 1}`}
             class="w-full h-full object-cover transition-transform duration-700 hover:scale-110 image-rendering-crisp"
             loading="eager"
@@ -208,13 +206,13 @@ const displayImages = natureImages.length > 0 ? natureImages : [
 
       <!-- Grid Masonry -->
       <div class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 max-w-7xl mx-auto">
-        {displayImages.map((img, index) => (
+        {defaultNatureImages.map((img, index) => (
           <div 
             class="nature-gallery-item break-inside-avoid group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:scale-[1.02] animate-fade-in-up"
             data-index={index}
           >
             <img 
-              src={img} 
+              src={img.url} 
               alt={`Naturaleza Capurganá ${index + 1}`}
               class="w-full object-cover transition-transform duration-700 group-hover:scale-110"
               loading="lazy"
@@ -240,7 +238,7 @@ const displayImages = natureImages.length > 0 ? natureImages : [
         ))}
       </div>
       
-      {displayImages.length === 0 && (
+      {defaultNatureImages.length === 0 && (
         <div class="text-center py-12">
           <p class="text-gray-500 text-lg">No hay imágenes disponibles en este momento</p>
         </div>

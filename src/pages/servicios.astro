@@ -2,7 +2,11 @@
 import BaseLayout from '../layouts/main.astro';
 import { getServices } from '../lib/repositories/services';
 
+// Get services data directly (sin cache global)
 const services = await getServices();
+
+console.log('=== PÁGINA SERVICIOS CARGADA ===');
+console.log('Servicios cargados:', services.length);
 ---
 
 <BaseLayout 

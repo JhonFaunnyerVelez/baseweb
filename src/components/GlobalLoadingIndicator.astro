@@ -1,0 +1,39 @@
+---
+import { isGlobalDataLoading, getGlobalDataStats } from '../lib/global-data';
+
+// Check if data is currently loading
+const isLoading = isGlobalDataLoading();
+const stats = getGlobalDataStats();
+---
+
+{isLoading && (
+  <div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-white/95 backdrop-blur-md shadow-xl rounded-2xl p-4 border border-accent-green/20">
+    <div class="flex items-center gap-3">
+      <div class="w-5 h-5 animate-spin rounded-full border-2 border-accent-green/20 border-t-accent-green"></div>
+      <div class="text-sm">
+        <p class="font-semibold text-gray-800">Cargando recursos...</p>
+        <p class="text-xs text-gray-600">
+          Galería: {stats.galleryAlojamiento + stats.galleryExperiencias + stats.galleryLodge} imágenes
+        </p>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .animate-spin {
+      animation: none;
+    }
+  }
+</style>

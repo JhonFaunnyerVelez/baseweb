@@ -4,8 +4,12 @@ import ContactForm from '../components/ContactForm.astro';
 import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
 import { generateWhatsAppLink } from '../lib/utils/whatsapp';
 
+// Get settings directly (sin cache global)
 const settings = await getSiteSettings() || getDefaultSettings();
 const whatsappLink = generateWhatsAppLink(settings.whatsappNumber);
+
+console.log('=== PÁGINA CONTACTO CARGADA ===');
+console.log('Settings:', !!settings);
 ---
 
 <BaseLayout 

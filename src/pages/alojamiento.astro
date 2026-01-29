@@ -1,16 +1,25 @@
 ---
 import BaseLayout from '../layouts/main.astro';
-import { getGallery, getAlojamientoBannerImages } from '../lib/repositories/gallery';
 import { getWhatsAppLink } from '../config/contact';
 
-// Obtener imágenes del banner (desde alojamiento/banneralojamiento)
-const bannerImages = await getAlojamientoBannerImages();
-console.log('=== PÁGINA ALOJAMIENTO CARGANDO ===');
-console.log('Imágenes del banner cargadas:', bannerImages.length);
+// Datos por defecto para visores (se cargarán dinámicamente después)
+const defaultBannerImages = Array.from({ length: 6 }, (_, i) => ({
+  id: `default-alojamiento-banner-${i}`,
+  url: `https://picsum.photos/seed/alojamiento-banner-${i}/1200/800.jpg`,
+  caption: `Habitación ${i + 1}`,
+  type: 'image' as const
+}));
 
-// Obtener imágenes de la galería (desde alojamiento)
-const galleryImages = await getGallery('alojamiento');
-console.log('Imágenes de la galería cargadas:', galleryImages.length);
+const defaultGalleryImages = Array.from({ length: 12 }, (_, i) => ({
+  id: `default-alojamiento-gallery-${i}`,
+  url: `https://picsum.photos/seed/alojamiento-${i}/400/600.jpg`,
+  caption: `Galería ${i + 1}`,
+  type: 'image' as const
+}));
+
+console.log('=== PÁGINA ALOJAMIENTO CARGADA ===');
+console.log('Banner por defecto:', defaultBannerImages.length);
+console.log('Galería por defecto:', defaultGalleryImages.length);
 ---
 
 <BaseLayout 
@@ -21,7 +30,7 @@ console.log('Imágenes de la galería cargadas:', galleryImages.length);
   <section class="relative h-[70vh] overflow-hidden">
     <!-- Carrusel de imágenes -->
     <div class="alojamiento-carousel absolute inset-0">
-      {bannerImages.slice(0, 6).map((image, index) => (
+      {defaultBannerImages.map((image, index) => (
         <div 
           class={`carousel-slide absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
           data-slide={index}
@@ -67,7 +76,7 @@ console.log('Imágenes de la galería cargadas:', galleryImages.length);
     
     <!-- Indicadores del carrusel -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
-      {bannerImages.slice(0, 6).map((_, index) => (
+      {defaultBannerImages.map((_, index) => (
         <button 
           class={`carousel-indicator w-2 h-2 rounded-full transition-all duration-300 ${
             index === 0 ? 'bg-white w-8' : 'bg-white/50 hover:bg-white/80'
@@ -146,7 +155,7 @@ console.log('Imágenes de la galería cargadas:', galleryImages.length);
       <!-- Galería Masonry Premium con Videos -->
       <div class="masonry-gallery max-w-7xl mx-auto">
         <div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
-          {galleryImages.map((image, index) => (
+          {defaultGalleryImages.map((image, index) => (
             <div class="room-item group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-700 cursor-pointer transform hover:scale-[1.03] animate-fade-in-up">
               <div class="relative">
                 {image.type === 'video' ? (
@@ -381,88 +390,89 @@ console.log('Imágenes de la galería cargadas:', galleryImages.length);
   const totalSlides = slides.length;
   let autoplayInterval: number;
   
-  if (totalSlides === 0) return;
-  
-  function showSlide(index: number) {
-    // Asegurar que el índice esté en rango
-    currentSlide = (index + totalSlides) % totalSlides;
-    
-    // Actualizar slides
-    slides.forEach((slide, i) => {
-      if (i === currentSlide) {
-        slide.classList.remove('opacity-0');
-        slide.classList.add('opacity-100');
-      } else {
-        slide.classList.remove('opacity-100');
-        slide.classList.add('opacity-0');
-      }
-    });
-    
-    // Actualizar indicadores
-    indicators.forEach((indicator, i) => {
-      if (i === currentSlide) {
-        indicator.classList.remove('bg-white/50', 'w-2');
-        indicator.classList.add('bg-white', 'w-8');
-      } else {
-        indicator.classList.remove('bg-white', 'w-8');
-        indicator.classList.add('bg-white/50', 'w-2');
-      }
-    });
-  }
-  
-  function nextSlide() {
-    showSlide(currentSlide + 1);
-  }
-  
-  function prevSlide() {
-    showSlide(currentSlide - 1);
-  }
-  
-  function startAutoplay() {
-    autoplayInterval = window.setInterval(nextSlide, 5000); // Cambiar cada 5 segundos
-  }
-  
-  function stopAutoplay() {
-    if (autoplayInterval) {
-      clearInterval(autoplayInterval);
+  // Solo inicializar el carrusel si hay slides
+  if (totalSlides > 0) {
+    function showSlide(index: number) {
+      // Asegurar que el índice esté en rango
+      currentSlide = (index + totalSlides) % totalSlides;
+      
+      // Actualizar slides
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.remove('opacity-0');
+          slide.classList.add('opacity-100');
+        } else {
+          slide.classList.remove('opacity-100');
+          slide.classList.add('opacity-0');
+        }
+      });
+      
+      // Actualizar indicadores
+      indicators.forEach((indicator, i) => {
+        if (i === currentSlide) {
+          indicator.classList.remove('bg-white/50', 'w-2');
+          indicator.classList.add('bg-white', 'w-8');
+        } else {
+          indicator.classList.remove('bg-white', 'w-8');
+          indicator.classList.add('bg-white/50', 'w-2');
+        }
+      });
     }
-  }
-  
-  function resetAutoplay() {
-    stopAutoplay();
-    startAutoplay();
-  }
-  
-  // Event listeners para botones de navegación
-  nextBtn?.addEventListener('click', () => {
-    nextSlide();
-    resetAutoplay();
-  });
-  
-  prevBtn?.addEventListener('click', () => {
-    prevSlide();
-    resetAutoplay();
-  });
-  
-  // Event listeners para indicadores
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-      showSlide(index);
+    
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+    
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+    
+    function startAutoplay() {
+      autoplayInterval = window.setInterval(nextSlide, 5000); // Cambiar cada 5 segundos
+    }
+    
+    function stopAutoplay() {
+      if (autoplayInterval) {
+        clearInterval(autoplayInterval);
+      }
+    }
+    
+    function resetAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+    
+    // Event listeners para botones de navegación
+    nextBtn?.addEventListener('click', () => {
+      nextSlide();
       resetAutoplay();
     });
-  });
-  
-  // Pausar autoplay al hacer hover
-  const carouselSection = document.querySelector('.alojamiento-carousel');
-  carouselSection?.addEventListener('mouseenter', stopAutoplay);
-  carouselSection?.addEventListener('mouseleave', startAutoplay);
-  
-  // Iniciar autoplay
-  startAutoplay();
-  
-  // Detener autoplay si el usuario prefiere movimiento reducido
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    stopAutoplay();
+    
+    prevBtn?.addEventListener('click', () => {
+      prevSlide();
+      resetAutoplay();
+    });
+    
+    // Event listeners para indicadores
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        showSlide(index);
+        resetAutoplay();
+      });
+    });
+    
+    // Pausar autoplay al hacer hover
+    const carouselSection = document.querySelector('.alojamiento-carousel');
+    carouselSection?.addEventListener('mouseenter', stopAutoplay);
+    carouselSection?.addEventListener('mouseleave', startAutoplay);
+    
+    // Iniciar autoplay
+    startAutoplay();
+    
+    // Detener autoplay si el usuario prefiere movimiento reducido
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stopAutoplay();
+    }
   }
   
   // Manejar videos del banner

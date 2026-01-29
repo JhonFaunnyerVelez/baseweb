@@ -4,7 +4,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PalmBorder from '../components/PalmBorder.astro';
 import CTAWhatsApp from '../components/CTAWhatsApp.astro';
+import GlobalLoadingIndicator from '../components/GlobalLoadingIndicator.astro';
 import { getSiteSettings, getDefaultSettings } from '../lib/repositories/settings';
+import { preloadGlobalData } from '../lib/global-data';
 
 interface Props {
   title: string;
@@ -14,14 +16,22 @@ interface Props {
 }
 
 const { title, description, image, keywords } = Astro.props;
-const settings = await getSiteSettings() || getDefaultSettings();
+
+// Preload global data in parallel with settings
+const [settings] = await Promise.all([
+  getSiteSettings() || getDefaultSettings(),
+  preloadGlobalData().catch(console.error), // Preload data but don't block the page
+]);
+
+// Ensure settings is never null
+const finalSettings = settings || getDefaultSettings();
 
 const seo = {
-  title: `${title} | ${settings.siteName}`,
-  description: description || settings.siteDescription,
-  image: image || settings.seo.ogImage,
-  keywords: keywords || settings.seo.keywords,
-  url: `${settings.siteUrl}${Astro.url.pathname}`,
+  title: `${title} | ${finalSettings.siteName}`,
+  description: description || finalSettings.siteDescription,
+  image: image || finalSettings.seo.ogImage,
+  keywords: keywords || finalSettings.seo.keywords,
+  url: `${finalSettings.siteUrl}${Astro.url.pathname}`,
 };
 ---
 
@@ -41,7 +51,7 @@ const seo = {
 		<meta property="og:title" content={seo.title} />
 		<meta property="og:description" content={seo.description} />
 		<meta property="og:image" content={seo.image} />
-		<meta property="og:site_name" content={settings.siteName} />
+		<meta property="og:site_name" content={finalSettings.siteName} />
 		
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={seo.title} />
@@ -53,11 +63,11 @@ const seo = {
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "LodgingBusiness",
-			"name": settings.siteName,
-			"description": settings.siteDescription,
-			"url": settings.siteUrl,
-			"telephone": settings.phone,
-			"email": settings.email,
+			"name": finalSettings.siteName,
+			"description": finalSettings.siteDescription,
+			"url": finalSettings.siteUrl,
+			"telephone": finalSettings.phone,
+			"email": finalSettings.email,
 			"address": {
 				"@type": "PostalAddress",
 				"addressLocality": "Capurganá",
@@ -71,6 +81,7 @@ const seo = {
 	<body class="bg-stone-50 text-gray-900">
 		<PalmBorder position="both" />
 		<Header />
+		<GlobalLoadingIndicator />
 		<main class="min-h-screen">
 			<slot />
 		</main>

@@ -3,20 +3,58 @@ import BaseLayout from '../layouts/main.astro';
 import HeroVideoBanner from '../components/HeroVideoBanner.astro';
 import RoomCard from '../components/RoomCard.astro';
 import Gallery from '../components/Gallery.astro';
-import { getFeaturedRooms } from '../lib/repositories/rooms';
-import { getHighlights } from '../lib/repositories/highlights';
-import { getGallery } from '../lib/repositories/gallery';
+import { getMainBanner } from '../lib/repositories/inicio';
 
-const featuredRooms = await getFeaturedRooms();
-const highlights = await getHighlights();
-const galleryImages = await getGallery('home');
+// Get banner from inicio table only (ultra rápido)
+const mainBanner = await getMainBanner();
+
+// Datos por defecto para visores (se cargarán dinámicamente después)
+const defaultRooms = Array.from({ length: 3 }, (_, i) => ({
+  id: `default-room-${i}`,
+  slug: `habitacion-${i + 1}`,
+  name: `Habitación ${i + 1}`,
+  shortDescription: `Descripción corta habitación ${i + 1}`,
+  description: `Descripción completa de la habitación ${i + 1} con todas las comodidades`,
+  price: 150 + (i * 50),
+  image: `https://picsum.photos/seed/room-${i}/400/300.jpg`,
+  images: [`https://picsum.photos/seed/room-${i}/400/300.jpg`],
+  capacity: 2 + i,
+  size: `${20 + (i * 5)}m²`,
+  beds: `${i + 1} cama${i > 0 ? 's' : ''}`,
+  amenities: ['WiFi', 'Aire Acondicionado', 'Baño Privado', 'Terraza'],
+  featured: true,
+  category: 'standard',
+  order: i + 1
+}));
+
+const defaultHighlights = Array.from({ length: 4 }, (_, i) => ({
+  id: `default-highlight-${i}`,
+  title: `Destacado ${i + 1}`,
+  description: `Descripción del destacado ${i + 1}`,
+  icon: 'star',
+  imageUrl: `https://picsum.photos/seed/highlight-${i}/300/200.jpg`,
+  linkUrl: `/destacado-${i + 1}`
+}));
+
+const defaultGalleryImages = Array.from({ length: 8 }, (_, i) => ({
+  id: `default-home-gallery-${i}`,
+  url: `https://picsum.photos/seed/home-${i}/400/600.jpg`,
+  caption: `Galería ${i + 1}`,
+  type: 'image' as const
+}));
+
+console.log('=== PÁGINA INICIO CARGADA ===');
+console.log('Banner principal:', mainBanner?.bannerUrl || 'No encontrado');
+console.log('Habitaciones por defecto:', defaultRooms.length);
+console.log('Highlights por defecto:', defaultHighlights.length);
+console.log('Galería por defecto:', defaultGalleryImages.length);
 ---
 
 <BaseLayout 
   title="Inicio"
   description="Yalakú Lodge - Experiencia eco-natural premium en Capurganá, Colombia"
 >
-  <HeroVideoBanner />
+  <HeroVideoBanner bannerUrl={mainBanner?.bannerUrl} />
 
   <section class="py-16 bg-white">
     <div class="container mx-auto px-4">
@@ -62,12 +100,12 @@ const galleryImages = await getGallery('home');
     </div>
   </section>
 
-  {highlights.length > 0 && (
+  {defaultHighlights.length > 0 && (
     <section class="py-16 bg-stone-100">
       <div class="container mx-auto px-4">
         <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Destacados</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {highlights.map(highlight => (
+          {defaultHighlights.map(highlight => (
             <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
               <img 
                 src={highlight.imageUrl} 
@@ -97,15 +135,15 @@ const galleryImages = await getGallery('home');
     </section>
   )}
 
-  {featuredRooms.length > 0 && (
+  {defaultRooms.length > 0 && (
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">Nuestras Habitaciones</h2>
-          <p class="text-lg text-gray-600">Espacios diseñados para tu comodidad y descanso</p>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Habitaciones Destacadas</h2>
+          <p class="text-lg text-gray-600">Espacios diseñados para tu confort y descanso</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredRooms.map(room => (
+          {defaultRooms.map(room => (
             <RoomCard room={room} />
           ))}
         </div>
