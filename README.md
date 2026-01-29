@@ -1,4 +1,4 @@
-# Yalakú Lodge - Sitio Web Oficial
+# BASE WEB - Sitio Web Oficial
 
 Sitio web corporativo premium para Yalakú Lodge en Capurganá, Colombia. Construido con Astro, TypeScript, Tailwind CSS y Firebase.
 
